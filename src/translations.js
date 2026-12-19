@@ -239,7 +239,7 @@ export const translations = {
       open: 'View the mission plan',
       incoming: 'Incoming transmission',
       close: 'Back to orbit',
-      hint: 'In French · ← → to navigate',
+      hint: 'Use ← → to navigate',
     },
     skills: {
       title: 'Skills',

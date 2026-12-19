@@ -12,9 +12,9 @@ import MissionPlan, { PlanPreview } from './MissionPlan'
 
 const xenoPhotos = [xeno1, xeno2, xeno3, xeno4, xeno5, xeno6]
 
-const storyboards = {
-  cueillette: { num: '02', src: `${import.meta.env.BASE_URL}storyboards/cueillette.html` },
-  ncm: { num: '03', src: `${import.meta.env.BASE_URL}storyboards/analyse-ncm.html` },
+function storyboard(file, lang) {
+  const suffix = lang === 'en' ? '.en' : ''
+  return `${import.meta.env.BASE_URL}storyboards/${file}${suffix}.html`
 }
 
 function tilt(e) {
@@ -30,11 +30,12 @@ function untilt(e) {
 }
 
 function Projects() {
-  const { t } = useLanguage()
+  const { lang, t } = useLanguage()
   const ref = useReveal()
   const [photo, setPhoto] = useState(0)
   const [plan, setPlan] = useState(null)
   const p = t.projects
+  const ncmSrc = storyboard('analyse-ncm', lang)
 
   return (
     <section id="projects" className="section reveal" ref={ref}>
@@ -87,7 +88,7 @@ function Projects() {
           <button
             type="button"
             className="btn"
-            onClick={() => setPlan({ ...storyboards.cueillette, title: p.magasin.name })}
+            onClick={() => setPlan({ num: '02', src: storyboard('cueillette', lang), title: p.magasin.name })}
           >
             ▶ {t.plan.open}
           </button>
@@ -115,7 +116,7 @@ function Projects() {
           <button
             type="button"
             className="btn"
-            onClick={() => setPlan({ ...storyboards.ncm, title: p.ncm.name })}
+            onClick={() => setPlan({ num: '03', src: ncmSrc, title: p.ncm.name })}
           >
             ▶ {t.plan.open}
           </button>
@@ -126,9 +127,10 @@ function Projects() {
           </ul>
         </div>
         <PlanPreview
-          src={storyboards.ncm.src}
+          key={ncmSrc}
+          src={ncmSrc}
           label={t.plan.open}
-          onOpen={() => setPlan({ ...storyboards.ncm, title: p.ncm.name })}
+          onOpen={() => setPlan({ num: '03', src: ncmSrc, title: p.ncm.name })}
         />
       </article>
 
