@@ -448,9 +448,12 @@ main {
   padding: 12px 26px;
   border-radius: 999px;
   font-weight: 600;
+  font-family: inherit;
+  font-size: 1rem;
   color: var(--text);
   background: transparent;
   border: 1px solid var(--border);
+  cursor: pointer;
   transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 
@@ -1244,6 +1247,232 @@ main {
   border-radius: 6px;
 }
 
+/* ---------- plans de mission (storyboards) ---------- */
+
+.plan-preview {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  background: #070812;
+  border: 1px solid rgba(94, 230, 255, 0.3);
+  box-shadow: 0 0 40px rgba(94, 230, 255, 0.08);
+}
+
+.plan-preview iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 250%;
+  height: 250%;
+  transform: scale(0.4);
+  transform-origin: 0 0;
+  border: none;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.plan-preview iframe.ready,
+.plan-screen iframe.ready {
+  opacity: 1;
+}
+
+.plan-preview-cta {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 22px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(transparent 55%, rgba(3, 3, 8, 0.85));
+}
+
+.plan-preview-cta span {
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 600;
+  color: var(--text);
+  background:
+    linear-gradient(rgba(10, 10, 20, 0.9), rgba(10, 10, 20, 0.9)) padding-box,
+    linear-gradient(90deg, var(--violet), var(--cyan)) border-box;
+  border: 1px solid transparent;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.plan-preview-cta:hover span {
+  transform: translateY(-2px);
+  box-shadow: 0 0 24px rgba(94, 230, 255, 0.35);
+}
+
+.plan {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--bg);
+  animation: planIn 0.2s both;
+}
+
+.plan.closing {
+  animation: planOut 0.35s both;
+}
+
+@keyframes planIn {
+  from { opacity: 0; }
+}
+
+@keyframes planOut {
+  to { opacity: 0; }
+}
+
+.plan canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.plan-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(1200px, 100%);
+  height: min(860px, 100%);
+  padding: 16px 20px 20px;
+  background: rgba(10, 10, 22, 0.55);
+  border: 1px solid rgba(94, 230, 255, 0.35);
+  border-radius: 10px;
+  box-shadow: 0 0 60px rgba(94, 230, 255, 0.12), inset 0 0 40px rgba(94, 230, 255, 0.05);
+  backdrop-filter: blur(3px);
+  animation: holoOn 0.55s 0.85s both cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.plan.closing .plan-screen {
+  animation: holoOff 0.3s both ease-in;
+}
+
+/* l'hologramme s'allume : une ligne lumineuse qui s'ouvre verticalement */
+@keyframes holoOn {
+  0% { opacity: 0; transform: scale(0.5, 0.004); filter: brightness(3); }
+  45% { opacity: 1; transform: scale(1, 0.004); filter: brightness(3); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+
+@keyframes holoOff {
+  60% { opacity: 1; transform: scale(1, 0.004); filter: brightness(3); }
+  100% { opacity: 0; transform: scale(0, 0.004); }
+}
+
+.plan-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  pointer-events: none;
+  background: repeating-linear-gradient(transparent 0 3px, rgba(94, 230, 255, 0.025) 3px 4px);
+}
+
+.corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--cyan);
+}
+
+.corner.tl {
+  top: -2px;
+  left: -2px;
+  border-right: none;
+  border-bottom: none;
+  border-top-left-radius: 10px;
+}
+
+.corner.tr {
+  top: -2px;
+  right: -2px;
+  border-left: none;
+  border-bottom: none;
+  border-top-right-radius: 10px;
+}
+
+.corner.bl {
+  bottom: -2px;
+  left: -2px;
+  border-right: none;
+  border-top: none;
+  border-bottom-left-radius: 10px;
+}
+
+.corner.br {
+  bottom: -2px;
+  right: -2px;
+  border-left: none;
+  border-top: none;
+  border-bottom-right-radius: 10px;
+}
+
+.plan-hud {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-bottom: 14px;
+  margin-bottom: 12px;
+  border-bottom: 1px dashed rgba(94, 230, 255, 0.25);
+  animation: fadeUp 0.5s 1.2s both;
+}
+
+.plan-hud-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.plan-hud-title {
+  flex: 1;
+}
+
+.plan-hud h3 {
+  margin: 4px 0 0;
+  font-size: 1.2rem;
+}
+
+.plan-hint {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.plan-hud .btn {
+  padding: 8px 18px;
+  font-size: 0.9rem;
+}
+
+.plan-screen iframe {
+  flex: 1;
+  width: 100%;
+  border: none;
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-screen,
+  .plan.closing .plan-screen,
+  .plan-hud {
+    animation: none;
+  }
+}
+
 /* ---------- skills ---------- */
 
 .skills-grid {
@@ -1329,6 +1558,78 @@ main {
 
 .skill-card .tags {
   margin-top: 20px;
+}
+
+.skill-card.certs {
+  grid-column: 1 / -1;
+}
+
+.cert-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+}
+
+.cert-list li {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(10, 10, 20, 0.5);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.cert-list li:hover {
+  border-color: rgba(94, 230, 255, 0.5);
+  box-shadow: 0 0 24px rgba(94, 230, 255, 0.15);
+  transform: translateY(-3px);
+}
+
+.cert-patch {
+  position: relative;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #1a1b30, #0a0a14);
+  box-shadow: 0 0 0 1px rgba(139, 124, 248, 0.5), 0 0 18px rgba(139, 124, 248, 0.25);
+}
+
+.cert-patch::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border: 1px dashed rgba(94, 230, 255, 0.45);
+  border-radius: 50%;
+  animation: spin 14s linear infinite;
+}
+
+.cert-list li:hover .cert-patch::after {
+  animation-duration: 3s;
+}
+
+.cert-patch img {
+  width: 28px;
+  height: 28px;
+}
+
+.cert-list strong {
+  display: block;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.cert-issuer {
+  font-size: 0.8rem;
+  color: var(--cyan);
 }
 
 /* ---------- contact + footer ---------- */
@@ -1543,5 +1844,19 @@ footer p {
 
   .section {
     padding: 80px 0;
+  }
+
+  .plan {
+    padding: 10px;
+  }
+
+  .plan-screen {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .plan-hint {
+    display: none;
   }
 }

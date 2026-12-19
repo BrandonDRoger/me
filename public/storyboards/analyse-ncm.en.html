@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storyboard · AI Non-Conformance Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Patrick+Hand&display=swap">
+<style>
+/* Layout: une planche de storyboard. Grand cadre numéroté avec ligne de décor, légende à côté, transport (précédent / plans / suivant) dessous. */
+:root{
+  --paper:#E8ECF0; --panel:#FBFCFD; --floor:#F1F4F7;
+  --ink:#1C2733; --ink-2:#4F5D6C; --line:#C6CFD8;
+  --acc:#F2B705; --on-acc:#1C2733;
+  --bad:#CC3F35; --on-bad:#FFFFFF; --good:#23805F;
+  --note:#FFF1A8;
+  --shirt:#5B7FA6; --pants:#2C3A4A; --cap:#2F4A66; --skin:#C98D63; --eye:#1C2733; --stripe:#E8EDF2;
+  --shelf:#8D99A7; --bin:#DDE4EB; --frame:#2A3644; --screen:#16202B; --screen-fg:#E3EAF1; --screen-mute:#8C9BAB;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --hand:"Patrick Hand","Comic Sans MS",cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0F151B; --panel:#19212A; --floor:#141B23;
+  --ink:#E4EAF0; --ink-2:#9AA8B6; --line:#2C3743;
+  --bad:#EE6A5F; --good:#4CC294; --note:#3E3920;
+  --shirt:#4E6E92; --pants:#3C4D62; --cap:#5F7FA3; --shelf:#5E6C7B; --bin:#25303C; --frame:#3A4858; --screen:#0A0F14;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0F151B; --panel:#19212A; --floor:#141B23;
+  --ink:#E4EAF0; --ink-2:#9AA8B6; --line:#2C3743;
+  --bad:#EE6A5F; --good:#4CC294; --note:#3E3920;
+  --shirt:#4E6E92; --pants:#3C4D62; --cap:#5F7FA3; --shelf:#5E6C7B; --bin:#25303C; --frame:#3A4858; --screen:#0A0F14;
+  color-scheme:dark}
+
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:1200px;margin:0 auto;padding-block:28px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+header.top{display:flex;justify-content:space-between;align-items:end;gap:16px 32px;flex-wrap:wrap;margin-bottom:22px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(34px,5vw,52px);line-height:.95;letter-spacing:.01em;margin:0;text-wrap:balance}
+h1 span{color:var(--ink-2);font-weight:500}
+.lede{max-width:46ch;margin:0;color:var(--ink-2);font-size:15px}
+
+.scene[hidden]{display:none}
+.scene{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:880px){.scene{grid-template-columns:1fr}}
+.frame{background:var(--panel);border:3px solid var(--ink);border-radius:4px;box-shadow:6px 6px 0 var(--line);min-width:0}
+.slug{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;padding:8px 14px;border-bottom:3px solid var(--ink);font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.slug b{font-weight:600}
+.frame svg{display:block;width:100%;height:auto}
+.scene:not([hidden]) .frame{animation:enter .35s ease-out}
+@keyframes enter{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.caption{min-width:0;display:flex;flex-direction:column;gap:14px}
+.caption .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0}
+.caption h2{font-family:var(--display);font-weight:700;font-size:32px;line-height:1.02;text-transform:uppercase;margin:0;text-wrap:balance}
+.caption p{margin:0;max-width:62ch}
+.offscreen{border:2px dashed var(--ink-2);border-radius:4px;padding:12px 14px;background:var(--panel)}
+.offscreen h3{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 6px;color:var(--ink-2);font-weight:600}
+.offscreen p{font-size:15px}
+.offscreen p + p{margin-top:8px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.tags li{font-family:var(--mono);font-size:12px;letter-spacing:.02em;border:1.5px solid var(--bad);color:var(--bad);padding:3px 9px 3px 8px;border-radius:2px;display:flex;align-items:center;gap:6px}
+.tags li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--bad)}
+.tags.good li{border-color:var(--good);color:var(--good)}
+.tags.good li::before{background:var(--good)}
+.route.good{stroke:var(--good)}
+.ghost{fill:none;stroke:var(--ink-2);stroke-width:2;stroke-dasharray:4 6;opacity:.55}
+.recap{margin:0;padding:0;list-style:none;display:grid;gap:6px;counter-reset:r}
+.recap li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;font-size:15px}
+.recap a{font-family:var(--mono);font-size:12px;color:var(--ink);text-decoration:none;border:1.5px solid var(--ink);padding:1px 7px;border-radius:2px}
+.recap a:hover{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+
+.controls{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:26px;flex-wrap:wrap}
+.btn{font-family:var(--display);font-size:20px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:9px 20px;border:3px solid var(--ink);background:var(--panel);color:var(--ink);border-radius:4px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.primary{background:var(--acc);color:var(--on-acc);border-color:var(--ink)}
+.btn:disabled{opacity:.35;cursor:default;transform:none;box-shadow:4px 4px 0 var(--ink)}
+.btn.small{font-size:16px;padding:5px 12px;box-shadow:3px 3px 0 var(--ink);align-self:flex-start}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dots button{font-family:var(--mono);font-size:13px;font-weight:600;width:36px;height:36px;border:2px solid var(--ink);background:var(--panel);color:var(--ink);border-radius:3px;cursor:pointer}
+.dots button[aria-current="step"]{background:var(--ink);color:var(--panel)}
+.dots button:hover:not([aria-current="step"]){background:var(--acc);color:var(--on-acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.hint{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);text-align:center;margin:12px 0 0}
+footer{margin-top:34px;padding-top:14px;border-top:1.5px solid var(--line);font-size:13px;color:var(--ink-2)}
+@media (max-width:560px){.controls{justify-content:center}.dots{order:-1;width:100%}.btn{flex:1}}
+
+/* SVG */
+.s{stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.st{stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dash{fill:none;stroke-dasharray:7 7}
+.arm{fill:none;stroke:var(--shirt);stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
+.f-panel{fill:var(--panel)} .f-floor{fill:var(--floor)} .f-ink{fill:var(--ink)} .f-acc{fill:var(--acc)} .f-bad{fill:var(--bad)} .f-good{fill:var(--good)}
+.f-note{fill:var(--note)} .f-shirt{fill:var(--shirt)} .f-pants{fill:var(--pants)} .f-cap{fill:var(--cap)} .f-skin{fill:var(--skin)} .f-eye{fill:var(--eye)} .f-stripe{fill:var(--stripe)}
+.f-shelf{fill:var(--shelf)} .f-bin{fill:var(--bin)} .f-frame{fill:var(--frame)} .f-screen{fill:var(--screen)} .f-line{fill:var(--line)} .f-ink2{fill:var(--ink-2)}
+.ln{stroke:var(--line);stroke-width:1.5} .lm{stroke:var(--screen-mute);stroke-width:1.2;fill:none}
+.th{font-family:var(--hand);fill:var(--ink)} .th2{font-family:var(--hand);fill:var(--ink-2)} .tbad{font-family:var(--hand);fill:var(--bad)}
+.tm{font-family:var(--mono);fill:var(--ink)} .tm2{font-family:var(--mono);fill:var(--ink-2)}
+.tb{font-family:var(--body);fill:var(--ink)} .tb2{font-family:var(--body);fill:var(--ink-2)}
+.td{font-family:var(--display);font-weight:700;fill:var(--ink)}
+.ts{font-family:var(--body);fill:var(--screen-fg)} .tsm{font-family:var(--mono);fill:var(--screen-fg)} .tsmu{font-family:var(--mono);fill:var(--screen-mute)}
+.on-acc{fill:var(--on-acc)} .on-bad{fill:var(--on-bad)} .c-good{fill:var(--good)} .c-bad{fill:var(--bad)}
+.hl{fill:var(--acc);fill-opacity:.18;stroke:var(--acc);stroke-width:2}
+.bad-line{fill:none;stroke:var(--bad);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.route{fill:none;stroke:var(--bad);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.scene.play .route{animation:draw 6s linear}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.caret{stroke:var(--screen-fg);stroke-width:1.5;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion: reduce){
+  .scene:not([hidden]) .frame,.scene.play .route,.caret{animation:none}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker>
+    <g id="op">
+      <rect class="f-pants" x="-15" y="-58" width="12" height="56" rx="4"/>
+      <rect class="f-pants" x="3" y="-58" width="12" height="56" rx="4"/>
+      <rect class="f-pants" x="-17" y="-7" width="16" height="7" rx="3"/>
+      <rect class="f-pants" x="2" y="-7" width="19" height="7" rx="3"/>
+      <rect class="f-shirt s" x="-24" y="-120" width="48" height="68" rx="12"/>
+      <path class="f-acc s" d="M-24 -104 Q-24 -120 -11 -120 L0 -98 L11 -120 Q24 -120 24 -104 L24 -54 L-24 -54 Z"/>
+      <rect class="f-stripe" x="-22.5" y="-79" width="45" height="6"/>
+      <circle class="f-skin s" cx="0" cy="-139" r="18"/>
+      <path class="f-cap s" d="M-19 -141 Q-19 -161 0 -161 Q19 -161 19 -141 Z"/>
+      <rect class="f-cap" x="12" y="-145" width="20" height="5" rx="2"/>
+      <circle class="f-eye" cx="9" cy="-137" r="2.4"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">Evident Scientific · 2026 internship · in production</p>
+      <h1>AI analysis of NCMs <span>in Everest</span></h1>
+    </div>
+    <p class="lede">How a Semantic Kernel agent turns hand-written non-conformance reports into a summary an operator can actually read. Rebuilt from memory: the part, the NCMs and the screens are fictional, the way it works is real.</p>
+  </header>
+
+  <main>
+<section class="scene" data-n="1" aria-label="Shot 1">
+<figure class="frame" style="margin:0"><div class="slug"><b>Shot 01 / 07</b><span>Int. machine shop · machine M-07</span></div>
+<svg viewBox="0 0 800 450" role="img" aria-label="An operator holds a damaged part next to his machine. Close-up: the flange shows a crack and traces of rust."><line class="s" x1="20" y1="400" x2="780" y2="400"/><rect class="f-pants" x="30" y="380" width="270" height="20"/><rect class="f-shelf s" x="40" y="110" width="250" height="272" rx="6"/><rect class="f-screen" x="64" y="156" width="146" height="110" rx="4"/><rect class="f-shelf" x="128" y="156" width="18" height="50"/><rect class="f-acc" x="122" y="206" width="30" height="14" rx="2"/><rect class="f-pants" x="80" y="244" width="114" height="10"/><rect class="f-frame" x="226" y="156" width="50" height="110" rx="4"/><circle class="f-acc" cx="251" cy="180" r="7"/><circle class="f-bad" cx="251" cy="204" r="7"/><circle class="f-good" cx="251" cy="228" r="7"/><rect class="f-acc st" x="60" y="122" width="62" height="22" rx="2"/><text class="tm on-acc" x="91" y="138" font-size="12" font-weight="600" text-anchor="middle">M-07</text><path class="arm" d="M380 293 L376 350"/><circle class="f-skin" cx="376" cy="352" r="7"/><use href="#op" transform="translate(400 400)"/><path class="arm" d="M420 293 L438 278 L442 264"/><circle class="f-shelf st" cx="452" cy="250" r="13"/><circle class="f-panel" cx="452" cy="250" r="4.5"/><path class="bad-line" stroke-width="2" d="M458 240 L462 246 L459 250"/><circle class="f-skin" cx="443" cy="262" r="7"/><path class="s dash" stroke-width="2" d="M466 244 L524 214"/><circle class="f-panel s" cx="640" cy="190" r="118"/><circle class="f-shelf s" cx="640" cy="190" r="72"/><circle class="f-panel s" cx="640" cy="190" r="26"/><circle class="f-panel st" cx="688" cy="190" r="7"/><circle class="f-panel st" cx="592" cy="190" r="7"/><circle class="f-panel st" cx="640" cy="238" r="7"/><circle class="f-panel st" cx="640" cy="142" r="7"/><path class="bad-line" stroke-width="3" d="M676 134 L688 150 L680 160 L698 178 L692 188"/><circle cx="598" cy="236" r="10" style="fill:var(--bad);fill-opacity:.4"/><circle cx="612" cy="250" r="6" style="fill:var(--bad);fill-opacity:.4"/><circle cx="586" cy="220" r="5" style="fill:var(--bad);fill-opacity:.4"/><circle cx="606" cy="228" r="4" style="fill:var(--bad);fill-opacity:.4"/><circle cx="624" cy="258" r="4" style="fill:var(--bad);fill-opacity:.4"/><text class="tbad" x="700" y="60" font-size="19">crack?</text><text class="tbad" x="514" y="334" font-size="19">rust?</text><text class="th" x="316" y="96" font-size="20">Seen this before?</text><text class="th" x="316" y="122" font-size="20">What do we do?</text></svg></figure>
+<div class="caption"><p class="kicker">Before · notice</p><h2>A part has a problem</h2><p>At his machine, an operator notices a damaged part: cracked, rusty or out of spec. He wants to know if the problem is already known and what to do about it.</p>
+<div class="offscreen"><h3>Off screen</h3><p>In Everest, the internal web app, every part keeps a history of its NCMs (Non-Conformance Material): problem description, cause, action taken, date and machine.</p></div></div></section>
+<section class="scene" data-n="2" aria-label="Shot 2" hidden>
+<figure class="frame" style="margin:0"><div class="slug"><b>Shot 02 / 07</b><span>Int. machine shop · Everest</span></div>
+<svg viewBox="0 0 800 450" role="img" aria-label="The Everest screen lists four NCMs for the same part: one too short, one too long with typos, one with a vague reference, one contradictory. The operator is puzzled."><line class="s" x1="20" y1="400" x2="780" y2="400"/><rect class="f-shelf" x="30" y="330" width="500" height="12" rx="3"/><rect class="f-shelf" x="44" y="342" width="10" height="58"/><rect class="f-shelf" x="506" y="342" width="10" height="58"/><rect class="f-frame" x="262" y="304" width="26" height="26"/><rect class="f-frame" x="225" y="322" width="100" height="8" rx="3"/><rect class="f-frame" x="40" y="26" width="470" height="278" rx="10"/><rect class="f-screen" x="52" y="38" width="446" height="252" rx="4"/><text class="ts" x="66" y="62" font-size="13" font-weight="600">Everest · Part 4471-HB · Assembly flange</text><text class="tsmu" x="66" y="84" font-size="10" letter-spacing="1">PREVIOUS NCMs (4)</text><rect class="lm" x="62" y="94" width="426" height="42" rx="3"/><text class="tsmu" x="72" y="109" font-size="9.5">NCM-0412 · 2025-03-14 · M-07</text><text class="ts" x="72" y="127" font-size="12">rustd</text><text class="tbad" x="522" y="122" font-size="17">← too short</text><rect class="lm" x="62" y="142" width="426" height="42" rx="3"/><text class="tsmu" x="72" y="157" font-size="9.5">NCM-0388 · 2024-11-02 · M-07</text><text class="ts" x="72" y="175" font-size="12">part came w/ rust outr edge. cleaned but sent back to batch…</text><text class="tbad" x="522" y="170" font-size="17">← too long, typos</text><rect class="lm" x="62" y="190" width="426" height="42" rx="3"/><text class="tsmu" x="72" y="205" font-size="9.5">NCM-0351 · 2024-08-20 · M-03</text><text class="ts" x="72" y="223" font-size="12">corosion??? check w/ JP</text><text class="tbad" x="522" y="218" font-size="17">← vague reference</text><rect class="lm" x="62" y="238" width="426" height="42" rx="3"/><text class="tsmu" x="72" y="253" font-size="9.5">NCM-0302 · 2024-05-09 · M-07</text><text class="ts" x="72" y="271" font-size="12">No corrosion, shipping damage only</text><text class="tbad" x="522" y="266" font-size="17">← contradictory?</text><path class="arm" d="M732 293 L736 350"/><circle class="f-skin" cx="736" cy="352" r="7"/><use href="#op" transform="translate(712 400) scale(-1 1)"/><path class="arm" d="M692 293 L688 350"/><circle class="f-skin" cx="688" cy="352" r="7"/><circle class="f-panel s" cx="712" cy="198" r="26"/><circle class="f-panel st" cx="708" cy="232" r="4"/><text class="tbad" x="712" y="207" font-size="24" text-anchor="middle">???</text></svg></figure>
+<div class="caption"><p class="kicker">Before · look it up</p><h2>NCMs that are hard to use</h2><p>The operator opens the part in Everest and reads the previous NCMs, one by one.</p>
+<div class="offscreen"><h3>Off screen</h3><p>NCMs are written by hand by different people: too short, too long, with typos or internal references. To find the recurring problem, the operator has to read everything and piece it together himself.</p></div><ul class="tags bad"><li>Manual summary</li><li>Uneven writing quality</li></ul></div></section>
+<section class="scene" data-n="3" aria-label="Shot 3" hidden>
+<figure class="frame" style="margin:0"><div class="slug"><b>Shot 03 / 07</b><span>Int. machine shop · Everest</span></div>
+<svg viewBox="0 0 800 450" role="img" aria-label="The operator clicks Part details. A new AI analysis of NCMs section loads, in 10 seconds max."><line class="s" x1="20" y1="400" x2="780" y2="400"/><rect class="f-shelf" x="30" y="330" width="500" height="12" rx="3"/><rect class="f-shelf" x="44" y="342" width="10" height="58"/><rect class="f-shelf" x="506" y="342" width="10" height="58"/><rect class="f-frame" x="262" y="304" width="26" height="26"/><rect class="f-frame" x="225" y="322" width="100" height="8" rx="3"/><rect class="f-frame" x="40" y="26" width="470" height="278" rx="10"/><rect class="f-screen" x="52" y="38" width="446" height="252" rx="4"/><text class="ts" x="66" y="62" font-size="13" font-weight="600">Everest · Part 4471-HB · Assembly flange</text><rect class="f-acc" x="66" y="74" width="150" height="24" rx="4"/><text class="tb on-acc" x="141" y="90" font-size="11.5" font-weight="600" text-anchor="middle">Part details</text><path d="M196 86 L196 108 L202 102 L207 113 L211 111 L206 100 L214 100 Z" class="f-panel st"/><rect x="62" y="112" width="426" height="104" rx="4" fill="none" style="stroke:var(--acc);stroke-width:2"/><text class="ts" x="76" y="136" font-size="13" font-weight="600">AI analysis of NCMs</text><circle class="lm" cx="96" cy="172" r="14"/><path d="M96 158 A14 14 0 0 1 110 172" fill="none" style="stroke:var(--acc);stroke-width:3;stroke-linecap:round"/><text class="ts" x="122" y="168" font-size="12">Analyzing 4 NCMs…</text><text class="tsmu" x="122" y="186" font-size="10">answer in 10 s max</text><rect class="f-frame" x="76" y="200" width="398" height="5" rx="2"/><rect class="f-acc" x="76" y="200" width="180" height="5" rx="2"/><text class="tsmu" x="66" y="238" font-size="10" letter-spacing="1">PREVIOUS NCMs (4)</text><rect class="lm" x="62" y="246" width="426" height="16" rx="3"/><rect class="lm" x="62" y="266" width="426" height="16" rx="3"/><path class="arm" d="M620 293 L626 350"/><circle class="f-skin" cx="626" cy="352" r="7"/><use href="#op" transform="translate(600 400) scale(-1 1)"/><rect class="f-frame" x="508" y="318" width="20" height="12" rx="6"/><path class="arm" d="M580 293 L552 312 L534 322"/><circle class="f-skin" cx="530" cy="323" r="7"/><text class="th" x="548" y="84" font-size="20">One click, that's it</text><path class="s" stroke-width="2" fill="none" d="M546 78 Q420 60 226 82" marker-end="url(#ah)"/><circle class="f-panel s" cx="712" cy="150" r="22"/><line class="s" x1="712" y1="150" x2="712" y2="136"/><line class="s" x1="712" y1="150" x2="722" y2="156"/><text class="td" x="712" y="204" font-size="26" text-anchor="middle">≤ 10 s</text></svg></figure>
+<div class="caption"><p class="kicker">After · trigger</p><h2>One click on Part details</h2><p>I added an AI Analysis section to Everest. It starts as soon as the operator opens the part details.</p>
+<div class="offscreen"><h3>Off screen</h3><p>The analysis is recomputed every time the page opens, with nothing stored in the database, so it always includes the latest NCMs. Answer in 10 seconds max.</p></div><ul class="tags good"><li>No extra step for the operator</li></ul></div></section>
+<section class="scene" data-n="4" aria-label="Shot 4" hidden>
+<figure class="frame" style="margin:0"><div class="slug"><b>Shot 04 / 07</b><span>Close-up · AI Analysis section</span></div>
+<svg viewBox="0 0 800 450" role="img" aria-label="Close-up of the analysis: recurring problem, probable causes, recommended actions, a To check box and a warning saying the text is AI-generated."><rect class="f-panel s" x="24" y="24" width="520" height="402" rx="4"/><rect class="f-acc" x="25.5" y="25.5" width="517" height="34"/><line class="s" x1="24" y1="60" x2="544" y2="60"/><text class="tb on-acc" x="40" y="48" font-size="14" font-weight="600">AI Analysis · part 4471-HB · 4 NCMs</text><text class="td" x="40" y="86" font-size="17" letter-spacing=".5">RECURRING PROBLEM</text><text class="tb" x="40" y="108" font-size="13.5">Rust on the outer edge of the flange, reported</text><text class="tb" x="40" y="126" font-size="13.5">in 3 NCMs from machine M-07 since 2024.</text><text class="td" x="40" y="160" font-size="17" letter-spacing=".5">PROBABLE CAUSES</text><text class="tb" x="40" y="182" font-size="13.5">• Not enough protection during shipping or storage</text><text class="tb" x="40" y="200" font-size="13.5">• Supplier surface treatment to be checked</text><text class="td" x="40" y="234" font-size="17" letter-spacing=".5">RECOMMENDED ACTIONS</text><text class="tb" x="40" y="256" font-size="13.5">• Inspect and clean the batch before assembly</text><text class="tb" x="40" y="274" font-size="13.5">• Report to the supplier (lead already noted in NCM-0388)</text><rect x="40" y="290" width="488" height="52" rx="4" fill="none" style="stroke:var(--acc);stroke-width:2;stroke-dasharray:6 4"/><text class="tm" x="52" y="309" font-size="10.5" font-weight="600" letter-spacing="1">⚑ TO CHECK</text><text class="tb" x="52" y="330" font-size="12.5">NCM-0351 too short to conclude; NCM-0302 contradicts the rust.</text><rect class="f-floor st" x="40" y="356" width="488" height="54" rx="4"/><text class="tb" x="52" y="378" font-size="12.5" font-weight="600">AI-generated from the existing NCMs.</text><text class="tb2" x="52" y="397" font-size="12">Check before acting. The original NCMs are still shown below.</text><path class="s" stroke-width="2" fill="none" d="M572 94 L552 94" marker-end="url(#ah)"/><text class="th" x="578" y="100" font-size="18">fixed sections,</text><text class="th" x="578" y="122" font-size="18">always in this order</text><path class="s" stroke-width="2" fill="none" d="M572 194 L552 194" marker-end="url(#ah)"/><text class="th" x="578" y="200" font-size="18">short bullet points,</text><text class="th" x="578" y="222" font-size="18">in shop-floor words</text><path class="s" stroke-width="2" fill="none" d="M572 304 L552 304" marker-end="url(#ah)"/><text class="th" x="578" y="310" font-size="18">the AI flags</text><text class="th" x="578" y="332" font-size="18">its doubts</text><path class="s" stroke-width="2" fill="none" d="M572 374 L552 374" marker-end="url(#ah)"/><text class="th" x="578" y="380" font-size="18">visible</text><text class="th" x="578" y="402" font-size="18">AI warning</text></svg></figure>
+<div class="caption"><p class="kicker">After · read</p><h2>A short analysis, in shop-floor language</h2><p>The operator reads the summary first: recurring problem, probable causes, recommended actions. The original NCMs are still available below.</p>
+<div class="offscreen"><h3>Off screen</h3><p>A warning reminds them the text is AI-generated. The analysis helps decide; it replaces neither the NCMs nor the operator's judgment.</p></div><ul class="tags good"><li>Solves S2: manual summary</li><li>Transparent about AI</li></ul></div></section>
+<section class="scene" data-n="5" aria-label="Shot 5" hidden>
+<figure class="frame" style="margin:0"><div class="slug"><b>Shot 05 / 07</b><span>Behind the scenes · server</span></div>
+<svg viewBox="0 0 800 450" role="img" aria-label="Pipeline diagram: click, C# API, reading the NCMs from SQL Server, four-block prompt, Semantic Kernel, Azure OpenAI GPT-4o, then display in Everest with an AI-generated label."><rect class="f-panel s" x="24" y="40" width="170" height="80" rx="3"/><rect class="f-frame" x="25.5" y="41.5" width="167" height="26"/><line class="s" x1="24" y1="68" x2="194" y2="68"/><text class="td on-bad" x="34" y="60" font-size="15.5" letter-spacing=".5">1 · CLICK</text><text class="tb" x="36" y="96" font-size="13">Part details</text><rect class="f-panel s" x="230" y="40" width="170" height="80" rx="3"/><rect class="f-frame" x="231.5" y="41.5" width="167" height="26"/><line class="s" x1="230" y1="68" x2="400" y2="68"/><text class="td on-bad" x="240" y="60" font-size="15.5" letter-spacing=".5">2 · C# API</text><text class="tb" x="242" y="96" font-size="13">ASP.NET Web API</text><rect class="f-panel s" x="436" y="40" width="340" height="80" rx="3"/><rect class="f-frame" x="437.5" y="41.5" width="337" height="26"/><line class="s" x1="436" y1="68" x2="776" y2="68"/><text class="td on-bad" x="446" y="60" font-size="15.5" letter-spacing=".5">3 · SQL SERVER</text><text class="tb" x="448" y="96" font-size="13">Every NCM for the part</text><rect class="f-panel s" x="436" y="160" width="340" height="150" rx="3"/><rect class="f-acc" x="437.5" y="161.5" width="337" height="26"/><line class="s" x1="436" y1="188" x2="776" y2="188"/><text class="td on-acc" x="446" y="180" font-size="15.5" letter-spacing=".5">4 · PROMPT, IN FRENCH</text><rect class="f-floor st" x="448" y="200" width="72" height="24" rx="12"/><text class="tb" x="484" y="216" font-size="12" text-anchor="middle">Persona</text><rect class="f-floor st" x="528" y="200" width="72" height="24" rx="12"/><text class="tb" x="564" y="216" font-size="12" text-anchor="middle">Context</text><rect class="f-floor st" x="608" y="200" width="72" height="24" rx="12"/><text class="tb" x="644" y="216" font-size="12" text-anchor="middle">Task</text><rect class="f-floor st" x="688" y="200" width="72" height="24" rx="12"/><text class="tb" x="724" y="216" font-size="12" text-anchor="middle">Format</text><text class="tb" x="448" y="250" font-size="12.5">+ each NCM: description, cause,</text><text class="tb" x="448" y="268" font-size="12.5">action taken, date, machine</text><text class="tm2" x="448" y="294" font-size="10">no examples given (zero-shot)</text><rect class="f-panel s" x="230" y="190" width="170" height="90" rx="3"/><rect class="f-frame" x="231.5" y="191.5" width="167" height="26"/><line class="s" x1="230" y1="218" x2="400" y2="218"/><text class="td on-bad" x="240" y="210" font-size="15.5" letter-spacing=".5">5 · SEMANTIC KERNEL</text><text class="tb" x="242" y="246" font-size="13">runs the call</text><text class="tb" x="242" y="264" font-size="13">from C#</text><rect class="f-panel s" x="24" y="190" width="170" height="90" rx="3"/><rect class="f-frame" x="25.5" y="191.5" width="167" height="26"/><line class="s" x1="24" y1="218" x2="194" y2="218"/><text class="td on-bad" x="34" y="210" font-size="15.5" letter-spacing=".5">6 · AZURE OPENAI</text><text class="td" x="36" y="256" font-size="24">GPT-4o</text><rect class="f-panel s" x="24" y="330" width="376" height="90" rx="3"/><rect class="f-good" x="25.5" y="331.5" width="373" height="26"/><line class="s" x1="24" y1="358" x2="400" y2="358"/><text class="td on-bad" x="34" y="350" font-size="15.5" letter-spacing=".5">7 · SHOWN IN EVEREST</text><text class="tb" x="36" y="386" font-size="13">AI Analysis section, in sections and bullets</text><rect class="f-acc" x="36" y="396" width="118" height="18" rx="9"/><text class="tb on-acc" x="95" y="409" font-size="10.5" font-weight="600" text-anchor="middle">AI-generated</text><path class="s" stroke-width="2" fill="none" d="M196 80 L228 80" marker-end="url(#ah)"/><path class="s" stroke-width="2" fill="none" d="M402 80 L434 80" marker-end="url(#ah)"/><path class="s" stroke-width="2" fill="none" d="M606 122 L606 158" marker-end="url(#ah)"/><path class="s" stroke-width="2" fill="none" d="M434 235 L402 235" marker-end="url(#ah)"/><path class="s" stroke-width="2" fill="none" d="M228 226 L196 226" marker-end="url(#ah)"/><path class="s" stroke-width="2" fill="none" d="M196 246 L228 246" marker-end="url(#ah)"/><path class="s" stroke-width="2" fill="none" d="M110 282 L110 328" marker-end="url(#ah)"/><text class="th2" x="120" y="310" font-size="15">text</text><text class="th" x="436" y="356" font-size="18">Recomputed on every open,</text><text class="th" x="436" y="380" font-size="18">no database storage.</text><text class="td" x="436" y="414" font-size="24">≤ 10 s per analysis</text></svg></figure>
+<div class="caption"><p class="kicker">Behind the scenes</p><h2>The Semantic Kernel pipeline</h2><p>The C# backend pulls every NCM for the part from SQL Server, adds them to a long prompt, then calls GPT-4o on Azure OpenAI through Semantic Kernel.</p>
+<div class="offscreen"><h3>Off screen</h3><p>The prompt, written in French, sets a persona, the plant context, the task and the expected format. No examples are given: the format comes from the instructions alone.</p></div><ul class="tags good"><li>Azure OpenAI</li><li>4-block prompt</li></ul></div></section>
+<section class="scene" data-n="6" aria-label="Shot 6" hidden>
+<figure class="frame" style="margin:0"><div class="slug"><b>Shot 06 / 07</b><span>Workshop · tuning the prompt</span></div>
+<svg viewBox="0 0 800 450" role="img" aria-label="On the left, two first answers: too long, with a different structure on every call. On the right, after improving the prompt: same sections, short points and flagged doubts."><rect class="f-panel s" x="24" y="24" width="360" height="282" rx="3"/><rect class="f-bad" x="25.5" y="25.5" width="357" height="28"/><line class="s" x1="24" y1="54" x2="384" y2="54"/><text class="td on-bad" x="36" y="45" font-size="16" letter-spacing=".5">FIRST TRIES</text><text class="tm2" x="40" y="72" font-size="10">CALL 1</text><rect class="f-floor st" x="40" y="80" width="156" height="212" rx="3"/><rect class="f-line" x="50" y="92" width="136" height="6" rx="3"/><rect class="f-line" x="50" y="106" width="130" height="6" rx="3"/><rect class="f-line" x="50" y="120" width="136" height="6" rx="3"/><rect class="f-line" x="50" y="134" width="120" height="6" rx="3"/><rect class="f-line" x="50" y="148" width="136" height="6" rx="3"/><rect class="f-line" x="50" y="162" width="128" height="6" rx="3"/><rect class="f-line" x="50" y="176" width="136" height="6" rx="3"/><rect class="f-line" x="50" y="190" width="110" height="6" rx="3"/><rect class="f-line" x="50" y="204" width="136" height="6" rx="3"/><rect class="f-line" x="50" y="218" width="132" height="6" rx="3"/><rect class="f-line" x="50" y="232" width="124" height="6" rx="3"/><rect class="f-line" x="50" y="246" width="136" height="6" rx="3"/><rect class="f-line" x="50" y="260" width="96" height="6" rx="3"/><rect class="f-line" x="50" y="274" width="130" height="6" rx="3"/><text class="tm2" x="212" y="72" font-size="10">CALL 2</text><rect class="f-floor st" x="212" y="80" width="156" height="212" rx="3"/><rect class="f-ink2" x="222" y="92" width="70" height="6" rx="3"/><rect class="f-line" x="222" y="108" width="130" height="6" rx="3"/><rect class="f-line" x="222" y="122" width="110" height="6" rx="3"/><rect class="f-line" x="222" y="136" width="124" height="6" rx="3"/><rect class="f-ink2" x="222" y="160" width="90" height="6" rx="3"/><rect class="f-line" x="222" y="176" width="130" height="6" rx="3"/><rect class="f-line" x="222" y="190" width="126" height="6" rx="3"/><rect class="f-line" x="222" y="204" width="118" height="6" rx="3"/><rect class="f-line" x="222" y="218" width="130" height="6" rx="3"/><rect class="f-line" x="222" y="232" width="100" height="6" rx="3"/><rect class="f-ink2" x="222" y="256" width="60" height="6" rx="3"/><rect class="f-line" x="222" y="272" width="110" height="6" rx="3"/><text class="tbad" x="40" y="334" font-size="18">too long</text><text class="tbad" x="40" y="358" font-size="18">a different structure on every call</text><rect class="f-panel s" x="416" y="24" width="360" height="282" rx="3"/><rect class="f-good" x="417.5" y="25.5" width="357" height="28"/><line class="s" x1="416" y1="54" x2="776" y2="54"/><text class="td on-bad" x="428" y="45" font-size="16" letter-spacing=".5">IMPROVED PROMPT</text><text class="tm2" x="432" y="72" font-size="10">EVERY CALL</text><rect class="f-floor st" x="432" y="80" width="328" height="212" rx="3"/><rect class="f-ink2" x="444" y="94" width="110" height="8" rx="3"/><circle class="f-ink2" cx="448" cy="115" r="2.5"/><rect class="f-line" x="456" y="112" width="240" height="6" rx="3"/><circle class="f-ink2" cx="448" cy="129" r="2.5"/><rect class="f-line" x="456" y="126" width="190" height="6" rx="3"/><rect class="f-ink2" x="444" y="146" width="110" height="8" rx="3"/><circle class="f-ink2" cx="448" cy="167" r="2.5"/><rect class="f-line" x="456" y="164" width="240" height="6" rx="3"/><circle class="f-ink2" cx="448" cy="181" r="2.5"/><rect class="f-line" x="456" y="178" width="190" height="6" rx="3"/><rect class="f-ink2" x="444" y="198" width="110" height="8" rx="3"/><circle class="f-ink2" cx="448" cy="219" r="2.5"/><rect class="f-line" x="456" y="216" width="240" height="6" rx="3"/><circle class="f-ink2" cx="448" cy="233" r="2.5"/><rect class="f-line" x="456" y="230" width="190" height="6" rx="3"/><rect x="444" y="246" width="150" height="20" rx="3" fill="none" style="stroke:var(--acc);stroke-width:2;stroke-dasharray:5 4"/><text class="tm" x="452" y="260" font-size="10">⚑ not enough info</text><rect class="f-acc" x="444" y="274" width="110" height="8" rx="3"/><text class="th c-good" x="432" y="334" font-size="18">same sections, same order</text><text class="th c-good" x="432" y="358" font-size="18">short points, doubts flagged</text><rect class="f-note st" x="24" y="374" width="752" height="58" rx="3"/><text class="th" x="40" y="398" font-size="17">Added to the prompt: required sections, short bullet answers,</text><text class="th" x="40" y="421" font-size="17">and “if information is missing or you have serious doubts, say so”.</text></svg></figure>
+<div class="caption"><p class="kicker">What I fixed</p><h2>From walls of text to a stable format</h2><p>The first answers were too long, and their structure changed from one call to the next. I rewrote the prompt to require sections and short points, and to flag it whenever information is missing.</p>
+<div class="offscreen"><h3>Off screen</h3><p>That flag matters a lot: when an NCM is too short to conclude, the AI says so instead of making up a cause. It is the main safeguard against hallucinations.</p></div><ul class="tags good"><li>Stable format</li><li>Doubts flagged</li></ul></div></section>
+<section class="scene" data-n="7" aria-label="Shot 7" hidden>
+<figure class="frame" style="margin:0"><div class="slug"><b>Shot 07 / 07</b><span>Results</span></div>
+<svg viewBox="0 0 800 450" role="img" aria-label="Before and after: hand-written NCMs become a structured AI analysis. In production, adopted by operators, answers in 10 seconds max."><text class="td" x="40" y="58" font-size="20" letter-spacing=".5">BEFORE · RAW NCMs</text><text class="td" x="440" y="58" font-size="20" letter-spacing=".5">AFTER · AI ANALYSIS</text><rect class="f-panel st" x="40" y="74" width="300" height="46" rx="3"/><text class="tb" x="54" y="102" font-size="13.5">Hand-written, imperfect NCMs</text><rect class="f-panel st" x="440" y="74" width="320" height="46" rx="3"/><text class="tb" x="454" y="102" font-size="13.5">Short summary, in shop-floor language</text><path class="s" stroke-width="2" fill="none" d="M348 97 L432 97" marker-end="url(#ah)"/><rect class="f-panel st" x="40" y="134" width="300" height="46" rx="3"/><text class="tb" x="54" y="162" font-size="13.5">Too short, too long, typos</text><rect class="f-panel st" x="440" y="134" width="320" height="46" rx="3"/><text class="tb" x="454" y="162" font-size="13.5">Recurring problem</text><path class="s" stroke-width="2" fill="none" d="M348 157 L432 157" marker-end="url(#ah)"/><rect class="f-panel st" x="40" y="194" width="300" height="46" rx="3"/><text class="tb" x="54" y="222" font-size="13.5">Vague internal references</text><rect class="f-panel st" x="440" y="194" width="320" height="46" rx="3"/><text class="tb" x="454" y="222" font-size="13.5">Probable causes</text><path class="s" stroke-width="2" fill="none" d="M348 217 L432 217" marker-end="url(#ah)"/><rect class="f-panel st" x="40" y="254" width="300" height="46" rx="3"/><text class="tb" x="54" y="282" font-size="13.5">Summary done by hand</text><rect class="f-panel st" x="440" y="254" width="320" height="46" rx="3"/><text class="tb" x="454" y="282" font-size="13.5">Recommended actions</text><path class="s" stroke-width="2" fill="none" d="M348 277 L432 277" marker-end="url(#ah)"/><text class="th2" x="400" y="336" font-size="18" text-anchor="middle">From imperfect human text to a summary people can act on.</text><rect x="40" y="366" width="226" height="42" rx="21" fill="none" style="stroke:var(--good);stroke-width:2.5"/><text class="tb c-good" x="153" y="392" font-size="14" font-weight="600" text-anchor="middle">In production</text><rect x="286" y="366" width="226" height="42" rx="21" fill="none" style="stroke:var(--good);stroke-width:2.5"/><text class="tb c-good" x="399" y="392" font-size="14" font-weight="600" text-anchor="middle">Adopted by operators</text><rect x="532" y="366" width="226" height="42" rx="21" fill="none" style="stroke:var(--good);stroke-width:2.5"/><text class="tb c-good" x="645" y="392" font-size="14" font-weight="600" text-anchor="middle">Answer in 10 s max</text></svg></figure>
+<div class="caption"><p class="kicker">Results</p><h2>In production, adopted by operators</h2><p>The AI analysis of NCMs is in production in Everest. The operators tested it and adopted it.</p>
+<div class="offscreen"><h3>If I built a v2</h3><p>What I would add:</p><ul style="margin:6px 0 0;padding-left:18px;display:grid;gap:4px;font-size:15px"><li>Cache each analysis and only recompute it when a new NCM comes in: fewer calls, so lower token costs.</li><li>Track token usage and response time for every call.</li><li>Add a few examples of good analyses to the prompt (few-shot) to make the tone even more consistent.</li></ul></div></div></section>
+</main>
+
+  <nav class="controls" aria-label="Navigate between shots">
+    <button class="btn" type="button" id="prev">← Previous</button>
+    <div class="dots" id="dots"></div>
+    <button class="btn primary" type="button" id="next">Next →</button>
+  </nav>
+  <p class="hint">Use the ← → keys to navigate</p>
+
+  <footer>The screens are redrawn from memory and the NCMs are made up; the pipeline, the model and the response time are those of the real project.</footer>
+</div>
+
+<script>
+(function(){
+  const scenes=[...document.querySelectorAll('.scene')];
+  const prev=document.getElementById('prev'), next=document.getElementById('next'), dots=document.getElementById('dots');
+  let cur=0;
+  scenes.forEach((s,k)=>{
+    const b=document.createElement('button');
+    b.type='button'; b.textContent=k+1; b.setAttribute('aria-label','Shot '+(k+1));
+    b.addEventListener('click',()=>show(k));
+    dots.appendChild(b);
+  });
+  function play(s){
+    if(!s.querySelector('.route')) return;
+    s.classList.remove('play'); void s.offsetWidth; s.classList.add('play');
+  }
+  function show(n){
+    n=Math.max(0,Math.min(scenes.length-1,n));
+    cur=n;
+    scenes.forEach((s,k)=>{s.hidden=k!==n; if(k!==n) s.classList.remove('play');});
+    [...dots.children].forEach((b,k)=>{ if(k===n) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current'); });
+    prev.disabled=n===0;
+    next.textContent = n===scenes.length-1 ? 'Start over ↺' : 'Next →';
+    play(scenes[n]);
+    try{ history.replaceState(null,'','#plan-'+(n+1)); }catch(e){}
+  }
+  prev.addEventListener('click',()=>show(cur-1));
+  next.addEventListener('click',()=>show(cur===scenes.length-1?0:cur+1));
+  document.querySelectorAll('[data-replay]').forEach(b=>b.addEventListener('click',()=>play(scenes[cur])));
+  document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show(+a.dataset.go-1);}));
+  document.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey) return;
+    if(e.key==='ArrowRight') show(cur+1);
+    else if(e.key==='ArrowLeft') show(cur-1);
+  });
+  function fromHash(){ const m=/^#plan-(\d+)$/.exec(location.hash); return m?(+m[1]-1):0; }
+  window.addEventListener('hashchange',()=>{ const n=fromHash(); if(n!==cur) show(n); });
+  show(fromHash());
+})();
+</script>

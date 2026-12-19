@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storyboard Cueillette Magasin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Patrick+Hand&display=swap">
+<style>
+/* Layout: une planche de storyboard. Grand cadre numéroté avec ligne de décor, légende à côté, transport (précédent / plans / suivant) dessous. */
+:root{
+  --paper:#E8ECF0; --panel:#FBFCFD; --floor:#F1F4F7;
+  --ink:#1C2733; --ink-2:#4F5D6C; --line:#C6CFD8;
+  --acc:#F2B705; --on-acc:#1C2733;
+  --bad:#CC3F35; --on-bad:#FFFFFF; --good:#23805F;
+  --note:#FFF1A8;
+  --shirt:#5B7FA6; --pants:#2C3A4A; --cap:#2F4A66; --skin:#C98D63; --eye:#1C2733; --stripe:#E8EDF2;
+  --shelf:#8D99A7; --bin:#DDE4EB; --frame:#2A3644; --screen:#16202B; --screen-fg:#E3EAF1; --screen-mute:#8C9BAB;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --hand:"Patrick Hand","Comic Sans MS",cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0F151B; --panel:#19212A; --floor:#141B23;
+  --ink:#E4EAF0; --ink-2:#9AA8B6; --line:#2C3743;
+  --bad:#EE6A5F; --good:#4CC294; --note:#3E3920;
+  --shirt:#4E6E92; --pants:#3C4D62; --cap:#5F7FA3; --shelf:#5E6C7B; --bin:#25303C; --frame:#3A4858; --screen:#0A0F14;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0F151B; --panel:#19212A; --floor:#141B23;
+  --ink:#E4EAF0; --ink-2:#9AA8B6; --line:#2C3743;
+  --bad:#EE6A5F; --good:#4CC294; --note:#3E3920;
+  --shirt:#4E6E92; --pants:#3C4D62; --cap:#5F7FA3; --shelf:#5E6C7B; --bin:#25303C; --frame:#3A4858; --screen:#0A0F14;
+  color-scheme:dark}
+
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:1200px;margin:0 auto;padding-block:28px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+header.top{display:flex;justify-content:space-between;align-items:end;gap:16px 32px;flex-wrap:wrap;margin-bottom:22px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(34px,5vw,52px);line-height:.95;letter-spacing:.01em;margin:0;text-wrap:balance}
+h1 span{color:var(--ink-2);font-weight:500}
+.lede{max-width:46ch;margin:0;color:var(--ink-2);font-size:15px}
+
+.scene[hidden]{display:none}
+.scene{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:880px){.scene{grid-template-columns:1fr}}
+.frame{background:var(--panel);border:3px solid var(--ink);border-radius:4px;box-shadow:6px 6px 0 var(--line);min-width:0}
+.slug{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;padding:8px 14px;border-bottom:3px solid var(--ink);font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.slug b{font-weight:600}
+.frame svg{display:block;width:100%;height:auto}
+.scene:not([hidden]) .frame{animation:enter .35s ease-out}
+@keyframes enter{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.caption{min-width:0;display:flex;flex-direction:column;gap:14px}
+.caption .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0}
+.caption h2{font-family:var(--display);font-weight:700;font-size:32px;line-height:1.02;text-transform:uppercase;margin:0;text-wrap:balance}
+.caption p{margin:0;max-width:62ch}
+.offscreen{border:2px dashed var(--ink-2);border-radius:4px;padding:12px 14px;background:var(--panel)}
+.offscreen h3{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 6px;color:var(--ink-2);font-weight:600}
+.offscreen p{font-size:15px}
+.offscreen p + p{margin-top:8px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.tags li{font-family:var(--mono);font-size:12px;letter-spacing:.02em;border:1.5px solid var(--bad);color:var(--bad);padding:3px 9px 3px 8px;border-radius:2px;display:flex;align-items:center;gap:6px}
+.tags li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--bad)}
+.recap{margin:0;padding:0;list-style:none;display:grid;gap:6px;counter-reset:r}
+.recap li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;font-size:15px}
+.recap a{font-family:var(--mono);font-size:12px;color:var(--ink);text-decoration:none;border:1.5px solid var(--ink);padding:1px 7px;border-radius:2px}
+.recap a:hover{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+
+.controls{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:26px;flex-wrap:wrap}
+.btn{font-family:var(--display);font-size:20px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:9px 20px;border:3px solid var(--ink);background:var(--panel);color:var(--ink);border-radius:4px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.primary{background:var(--acc);color:var(--on-acc);border-color:var(--ink)}
+.btn:disabled{opacity:.35;cursor:default;transform:none;box-shadow:4px 4px 0 var(--ink)}
+.btn.small{font-size:16px;padding:5px 12px;box-shadow:3px 3px 0 var(--ink);align-self:flex-start}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dots button{font-family:var(--mono);font-size:13px;font-weight:600;width:36px;height:36px;border:2px solid var(--ink);background:var(--panel);color:var(--ink);border-radius:3px;cursor:pointer}
+.dots button[aria-current="step"]{background:var(--ink);color:var(--panel)}
+.dots button:hover:not([aria-current="step"]){background:var(--acc);color:var(--on-acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.hint{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);text-align:center;margin:12px 0 0}
+footer{margin-top:34px;padding-top:14px;border-top:1.5px solid var(--line);font-size:13px;color:var(--ink-2)}
+@media (max-width:560px){.controls{justify-content:center}.dots{order:-1;width:100%}.btn{flex:1}}
+
+/* SVG */
+.s{stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.st{stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dash{fill:none;stroke-dasharray:7 7}
+.arm{fill:none;stroke:var(--shirt);stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
+.f-panel{fill:var(--panel)} .f-floor{fill:var(--floor)} .f-ink{fill:var(--ink)} .f-acc{fill:var(--acc)} .f-bad{fill:var(--bad)} .f-good{fill:var(--good)}
+.f-note{fill:var(--note)} .f-shirt{fill:var(--shirt)} .f-pants{fill:var(--pants)} .f-cap{fill:var(--cap)} .f-skin{fill:var(--skin)} .f-eye{fill:var(--eye)} .f-stripe{fill:var(--stripe)}
+.f-shelf{fill:var(--shelf)} .f-bin{fill:var(--bin)} .f-frame{fill:var(--frame)} .f-screen{fill:var(--screen)} .f-line{fill:var(--line)} .f-ink2{fill:var(--ink-2)}
+.ln{stroke:var(--line);stroke-width:1.5} .lm{stroke:var(--screen-mute);stroke-width:1.2;fill:none}
+.th{font-family:var(--hand);fill:var(--ink)} .th2{font-family:var(--hand);fill:var(--ink-2)} .tbad{font-family:var(--hand);fill:var(--bad)}
+.tm{font-family:var(--mono);fill:var(--ink)} .tm2{font-family:var(--mono);fill:var(--ink-2)}
+.tb{font-family:var(--body);fill:var(--ink)} .tb2{font-family:var(--body);fill:var(--ink-2)}
+.td{font-family:var(--display);font-weight:700;fill:var(--ink)}
+.ts{font-family:var(--body);fill:var(--screen-fg)} .tsm{font-family:var(--mono);fill:var(--screen-fg)} .tsmu{font-family:var(--mono);fill:var(--screen-mute)}
+.on-acc{fill:var(--on-acc)} .on-bad{fill:var(--on-bad)} .c-good{fill:var(--good)} .c-bad{fill:var(--bad)}
+.hl{fill:var(--acc);fill-opacity:.18;stroke:var(--acc);stroke-width:2}
+.bad-line{fill:none;stroke:var(--bad);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.route{fill:none;stroke:var(--bad);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.scene.play .route{animation:draw 6s linear}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.caret{stroke:var(--screen-fg);stroke-width:1.5;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion: reduce){
+  .scene:not([hidden]) .frame,.scene.play .route,.caret{animation:none}
+}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 20px}
+.acts button{font-family:var(--display);font-size:19px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;text-align:left;padding:10px 14px;border:3px solid var(--ink);background:var(--panel);color:var(--ink);border-radius:4px;cursor:pointer;line-height:1.1}
+.acts button span{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--ink-2);margin-bottom:3px}
+.acts button[aria-selected="true"]{background:var(--ink);color:var(--panel)}
+.acts button[aria-selected="true"] span{color:var(--acc)}
+@media (max-width:560px){.acts{grid-template-columns:1fr}.acts button{font-size:17px}.dgroup + .dgroup{padding-left:0;border-left:0}}
+.dots{align-items:center;gap:6px 14px}
+.dgroup{display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:center}
+.dgroup b{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink-2);font-weight:600;margin-right:2px}
+.dgroup + .dgroup{padding-left:14px;border-left:2px solid var(--line)}
+.dots button{width:32px;height:32px}
+.tags.good li{border-color:var(--good);color:var(--good)}
+.tags.good li::before{background:var(--good)}
+.route.good{stroke:var(--good)}
+.ghost{fill:none;stroke:var(--ink-2);stroke-width:2;stroke-dasharray:4 6;opacity:.55}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker>
+    <g id="op">
+      <rect class="f-pants" x="-15" y="-58" width="12" height="56" rx="4"/>
+      <rect class="f-pants" x="3" y="-58" width="12" height="56" rx="4"/>
+      <rect class="f-pants" x="-17" y="-7" width="16" height="7" rx="3"/>
+      <rect class="f-pants" x="2" y="-7" width="19" height="7" rx="3"/>
+      <rect class="f-shirt s" x="-24" y="-120" width="48" height="68" rx="12"/>
+      <path class="f-acc s" d="M-24 -104 Q-24 -120 -11 -120 L0 -98 L11 -120 Q24 -120 24 -104 L24 -54 L-24 -54 Z"/>
+      <rect class="f-stripe" x="-22.5" y="-79" width="45" height="6"/>
+      <circle class="f-skin s" cx="0" cy="-139" r="18"/>
+      <path class="f-cap s" d="M-19 -141 Q-19 -161 0 -161 Q19 -161 19 -141 Z"/>
+      <rect class="f-cap" x="12" y="-145" width="20" height="5" rx="2"/>
+      <circle class="f-eye" cx="9" cy="-137" r="2.4"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">Evident Scientific · stage 2026 · module livré en production</p>
+      <h1>Cueillette magasin <span>avant et après l'application</span></h1>
+    </div>
+    <p class="lede">Deux actes sur le même bon de commande&nbsp;: le parcours manuel, puis le module Cueillette Magasin sur terminal Zebra. Reconstitué de mémoire&nbsp;: les numéros et les écrans sont fictifs, le fonctionnement est réel.</p>
+  </header>
+  <div class="acts" role="tablist" aria-label="Actes">
+    <button type="button" role="tab" data-goact="1"><span>Acte 1</span>Avant · papier et poste fixe</button>
+    <button type="button" role="tab" data-goact="2"><span>Acte 2</span>Avec l'application · Zebra et agent IA</button>
+  </div>
+
+  <main>
+  <!-- PLAN 1 -->
+  <section class="scene" data-act="1" data-n="1" aria-label="Plan 1">
+    <figure class="frame" style="margin:0">
+      <div class="slug"><b>Acte 1 · Plan 01 / 07</b><span>Int. magasin · poste informatique</span></div>
+      <svg viewBox="0 0 800 450" role="img" aria-label="L'opérateur pointe le tableau de bord qui liste les bons de commande à réaliser.">
+        <line class="s" x1="20" y1="400" x2="780" y2="400"/>
+        <rect class="f-shelf" x="60" y="300" width="440" height="14" rx="3"/>
+        <rect class="f-shelf" x="78" y="314" width="10" height="86"/><rect class="f-shelf" x="472" y="314" width="10" height="86"/>
+        <rect class="f-frame" x="262" y="272" width="26" height="22"/><rect class="f-frame" x="225" y="292" width="100" height="8" rx="3"/>
+        <rect class="f-frame" x="345" y="290" width="120" height="10" rx="3"/>
+        <rect class="f-frame" x="100" y="60" width="350" height="215" rx="10"/>
+        <rect class="f-screen" x="112" y="72" width="326" height="190" rx="4"/>
+        <text class="ts" x="128" y="98" font-size="15" font-weight="600">Bons de commande à réaliser</text>
+        <text class="tsmu" font-size="10" y="122"><tspan x="128">N° BON</tspan><tspan x="245">LIGNES</tspan><tspan x="330">STATUT</tspan></text>
+        <rect class="hl" x="118" y="181" width="314" height="21" rx="3"/>
+        <text class="tsm" x="128" y="146" font-size="12">BC-24811</text><text class="tsm" x="245" y="146" font-size="12">3</text><rect class="lm" x="330" y="134" width="74" height="17" rx="8.5"/><text class="tsm" x="367" y="146" font-size="10.5" text-anchor="middle">À faire</text>
+<text class="tsm" x="128" y="170" font-size="12">BC-24814</text><text class="tsm" x="245" y="170" font-size="12">7</text><rect class="lm" x="330" y="158" width="74" height="17" rx="8.5"/><text class="tsm" x="367" y="170" font-size="10.5" text-anchor="middle">À faire</text>
+<text class="tsm" x="128" y="194" font-size="12">BC-24817</text><text class="tsm" x="245" y="194" font-size="12">5</text><rect class="lm" x="330" y="182" width="74" height="17" rx="8.5"/><text class="tsm" x="367" y="194" font-size="10.5" text-anchor="middle">À faire</text>
+<text class="tsm" x="128" y="218" font-size="12">BC-24820</text><text class="tsm" x="245" y="218" font-size="12">2</text><rect class="lm" x="330" y="206" width="74" height="17" rx="8.5"/><text class="tsm" x="367" y="218" font-size="10.5" text-anchor="middle">À faire</text>
+<text class="tsm" x="128" y="242" font-size="12">BC-24823</text><text class="tsm" x="245" y="242" font-size="12">4</text><rect class="lm" x="330" y="230" width="74" height="17" rx="8.5"/><text class="tsm" x="367" y="242" font-size="10.5" text-anchor="middle">À faire</text>
+        <path class="s dash" stroke-width="2" d="M558 116 Q505 112 456 132" marker-end="url(#ah)"/>
+        <g transform="rotate(-3 665 98)">
+          <rect class="f-note st" x="560" y="52" width="210" height="94" rx="2"/>
+          <text class="th" x="578" y="90" font-size="22">Tout part d'ici…</text>
+          <text class="th" x="578" y="124" font-size="22">…et tout y revient.</text>
+        </g>
+        <path class="arm" d="M620 293 L626 350"/><circle class="f-skin" cx="626" cy="352" r="7"/>
+        <use href="#op" transform="translate(600 400) scale(-1 1)"/>
+        <path class="arm" d="M580 293 L542 266 L508 240"/><circle class="f-skin" cx="504" cy="237" r="7"/>
+      </svg>
+    </figure>
+    <div class="caption">
+      <p class="kicker">Étape 1 · consulter</p>
+      <h2>Choisir un bon sur le tableau de bord</h2>
+      <p>L'opérateur arrive au poste du magasin. Un tableau de bord affiche les bons de commande à préparer.</p>
+      <div class="offscreen">
+        <h3>Hors champ</h3>
+        <p>Ce poste fixe est le seul endroit où l'information existe. Toute la cueillette part d'ici, et tout devra y revenir à la fin pour être confirmé.</p>
+      </div>
+      <ul class="tags"><li>Poste fixe obligatoire</li></ul>
+    </div>
+  </section>
+
+  <!-- PLAN 2 -->
+  <section class="scene" data-act="1" data-n="2" aria-label="Plan 2" hidden>
+    <figure class="frame" style="margin:0">
+      <div class="slug"><b>Acte 1 · Plan 02 / 07</b><span>Int. magasin · imprimante</span></div>
+      <svg viewBox="0 0 800 450" role="img" aria-label="L'opérateur récupère le bon imprimé. Agrandissement du bon : cinq lignes dont les emplacements vont B, Z, B, F, A.">
+        <line class="s" x1="20" y1="400" x2="780" y2="400"/>
+        <rect class="f-shelf" x="30" y="300" width="200" height="12" rx="3"/>
+        <rect class="f-shelf" x="42" y="312" width="9" height="88"/><rect class="f-shelf" x="209" y="312" width="9" height="88"/>
+        <rect class="f-frame" x="115" y="284" width="20" height="16"/>
+        <rect class="f-frame" x="50" y="180" width="150" height="106" rx="7"/>
+        <rect class="f-screen" x="58" y="188" width="134" height="84" rx="3"/>
+        <text class="tsm" x="70" y="212" font-size="12">BC-24817</text>
+        <rect class="f-acc" x="70" y="236" width="82" height="22" rx="4"/>
+        <text class="on-acc" x="111" y="251" font-size="11" font-family="IBM Plex Sans, sans-serif" font-weight="600" text-anchor="middle">Imprimer</text>
+        <text class="th" x="40" y="66" font-size="21">La feuille devient</text>
+        <text class="th" x="40" y="92" font-size="21">son seul guide.</text>
+        <path class="s dash" stroke-width="2" d="M175 100 Q310 112 398 190" marker-end="url(#ah)"/>
+        <rect class="f-shelf" x="370" y="300" width="130" height="10" rx="2"/>
+        <rect class="f-shelf" x="382" y="310" width="9" height="90"/><rect class="f-shelf" x="480" y="310" width="9" height="90"/>
+        <rect class="f-panel st" x="404" y="186" width="62" height="56"/>
+        <line class="ln" x1="412" y1="200" x2="458" y2="200"/><line class="ln" x1="412" y1="210" x2="452" y2="210"/><line class="ln" x1="412" y1="220" x2="458" y2="220"/><line class="ln" x1="412" y1="230" x2="446" y2="230"/>
+        <rect class="f-frame" x="380" y="240" width="110" height="60" rx="8"/>
+        <rect class="f-pants" x="398" y="238" width="74" height="6" rx="2"/>
+        <circle class="f-good" cx="472" cy="284" r="4"/>
+        <path class="arm" d="M260 293 L255 350"/><circle class="f-skin" cx="255" cy="352" r="7"/>
+        <use href="#op" transform="translate(280 400)"/>
+        <path class="arm" d="M300 293 L340 275 L392 248"/><circle class="f-skin" cx="396" cy="246" r="7"/>
+        <path class="s dash" stroke-width="2" d="M468 190 L528 122"/>
+        <rect class="f-panel s" x="530" y="30" width="250" height="330" rx="3"/>
+        <text class="tm" x="548" y="62" font-size="15" font-weight="600">BON BC-24817</text>
+        <text class="tb2" x="548" y="82" font-size="11.5">Préparation magasin · 5 lignes</text>
+        <line class="ln" x1="548" y1="94" x2="762" y2="94"/>
+        <text class="tm2" font-size="10" y="114"><tspan x="548">#</tspan><tspan x="568">PIÈCE</tspan><tspan x="672">QTÉ</tspan><tspan x="712">EMPL.</tspan></text>
+        <text class="tm" font-size="14" y="142"><tspan x="548">1</tspan><tspan x="568">7104-220-A</tspan><tspan x="676">4</tspan><tspan x="712" font-weight="600">B-03</tspan></text>
+<line class="ln" x1="548" y1="154" x2="748" y2="154"/>
+<text class="tm" font-size="14" y="174"><tspan x="548">2</tspan><tspan x="568">3380-115</tspan><tspan x="676">2</tspan><tspan x="712" font-weight="600">Z-11</tspan></text>
+<line class="ln" x1="548" y1="186" x2="748" y2="186"/>
+<text class="tm" font-size="14" y="206"><tspan x="548">3</tspan><tspan x="568">5521-090</tspan><tspan x="676">6</tspan><tspan x="712" font-weight="600">B-07</tspan></text>
+<line class="ln" x1="548" y1="218" x2="748" y2="218"/>
+<text class="tm" font-size="14" y="238"><tspan x="548">4</tspan><tspan x="568">2207-410</tspan><tspan x="676">1</tspan><tspan x="712" font-weight="600">F-02</tspan></text>
+<line class="ln" x1="548" y1="250" x2="748" y2="250"/>
+<text class="tm" font-size="14" y="270"><tspan x="548">5</tspan><tspan x="568">9015-002</tspan><tspan x="676">10</tspan><tspan x="712" font-weight="600">A-05</tspan></text>
+        <path class="bad-line" d="M754 126 h9 V278 h-9"/>
+        <text class="tbad" x="548" y="316" font-size="23">B → Z → B → F → A</text>
+        <text class="th2" x="548" y="342" font-size="16">l'impression décide du trajet</text>
+      </svg>
+    </figure>
+    <div class="caption">
+      <p class="kicker">Étape 2 · imprimer</p>
+      <h2>Imprimer le bon de commande</h2>
+      <p>L'opérateur sélectionne un bon et l'imprime. À partir d'ici, il ne travaille plus qu'avec la feuille.</p>
+      <div class="offscreen">
+        <h3>Hors champ</h3>
+        <p>Les lignes sortent dans l'ordre du bon, pas dans l'ordre des allées. Rien ne regroupe les pièces par zone.</p>
+        <p>Une fois imprimée, la feuille est figée&nbsp;: si le stock change entre-temps, elle ne le montre pas.</p>
+      </div>
+      <ul class="tags"><li>Ordre non optimisé</li><li>Information figée sur papier</li></ul>
+    </div>
+  </section>
+
+  <!-- PLAN 3 -->
+  <section class="scene" data-act="1" data-n="3" aria-label="Plan 3" hidden>
+    <figure class="frame" style="margin:0">
+      <div class="slug"><b>Acte 1 · Plan 03 / 07</b><span>Int. magasin · allée B, emplacement B-03</span></div>
+      <svg viewBox="0 0 800 450" role="img" aria-label="Devant une tablette, l'opérateur compare le numéro du bac à celui du bon, puis compte les pièces.">
+        <line class="s" x1="20" y1="400" x2="780" y2="400"/>
+        <line class="s" x1="246" y1="22" x2="246" y2="10"/>
+        <rect class="f-acc s" x="176" y="22" width="140" height="30" rx="3"/>
+        <text class="td on-acc" x="246" y="44" font-size="19" text-anchor="middle" letter-spacing="1">ALLÉE B</text>
+        <rect class="f-shelf st" x="70" y="76" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="92" y="76" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="114" y="76" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="168" y="76" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="190" y="76" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="212" y="76" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="266" y="76" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="288" y="76" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="310" y="76" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="364" y="76" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="386" y="76" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="408" y="76" width="16" height="12" rx="3"/>
+<circle class="f-shelf st" cx="76" cy="192" r="7"/>
+<circle class="f-shelf st" cx="94" cy="192" r="7"/>
+<circle class="f-shelf st" cx="112" cy="192" r="7"/>
+<circle class="f-shelf st" cx="130" cy="192" r="7"/>
+<rect class="f-shelf st" x="168" y="186" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="190" y="186" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="212" y="186" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="266" y="186" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="288" y="186" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="310" y="186" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="364" y="186" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="386" y="186" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="408" y="186" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="70" y="296" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="92" y="296" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="114" y="296" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="168" y="296" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="190" y="296" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="212" y="296" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="266" y="296" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="288" y="296" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="310" y="296" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="364" y="296" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="386" y="296" width="16" height="12" rx="3"/>
+<rect class="f-shelf st" x="408" y="296" width="16" height="12" rx="3"/>
+<rect class="f-bin s" stroke-width="2.5" x="60" y="84" width="86" height="56" rx="2"/>
+<rect class="f-panel st" x="68.0" y="114" width="70" height="18"/><text class="tm" x="103.0" y="127" font-size="10.5" text-anchor="middle">7104-218</text>
+<rect class="f-bin s" stroke-width="2.5" x="158" y="84" width="86" height="56" rx="2"/>
+<rect class="f-panel st" x="166.0" y="114" width="70" height="18"/><text class="tm" x="201.0" y="127" font-size="10.5" text-anchor="middle">7104-219</text>
+<rect class="f-bin s" stroke-width="2.5" x="256" y="84" width="86" height="56" rx="2"/>
+<rect class="f-panel st" x="264.0" y="114" width="70" height="18"/><text class="tm" x="299.0" y="127" font-size="10.5" text-anchor="middle">3380-112</text>
+<rect class="f-bin s" stroke-width="2.5" x="354" y="84" width="86" height="56" rx="2"/>
+<rect class="f-panel st" x="362.0" y="114" width="70" height="18"/><text class="tm" x="397.0" y="127" font-size="10.5" text-anchor="middle">3380-114</text>
+<rect class="f-bin s" stroke-width="2.5" x="60" y="194" width="86" height="56" rx="2"/>
+<rect class="f-acc st" x="68.0" y="224" width="70" height="18"/><text class="tm on-acc" x="103.0" y="237" font-size="10.5" text-anchor="middle">7104-220-A</text>
+<rect class="f-bin s" stroke-width="2.5" x="158" y="194" width="86" height="56" rx="2"/>
+<rect class="f-panel st" x="166.0" y="224" width="70" height="18"/><text class="tm" x="201.0" y="237" font-size="10.5" text-anchor="middle">7104-220-B</text>
+<rect class="f-bin s" stroke-width="2.5" x="256" y="194" width="86" height="56" rx="2"/>
+<rect class="f-panel st" x="264.0" y="224" width="70" height="18"/><text class="tm" x="299.0" y="237" font-size="10.5" text-anchor="middle">5521-088</text>
+<rect class="f-bin s" stroke-width="2.5" x="354" y="194" width="86" height="56" rx="2"/>
+<rect class="f-panel st" x="362.0" y="224" width="70" height="18"/><text class="tm" x="397.0" y="237" font-size="10.5" text-anchor="middle">5521-090</text>
+<rect class="f-bin s" stroke-width="2.5" x="60" y="304" width="86" height="56" rx="2"/>
+<rect class="f-panel st" x="68.0" y="334" width="70" height="18"/><text class="tm" x="103.0" y="347" font-size="10.5" text-anchor="middle">2207-405</text>
+<rect class="f-bin s" stroke-width="2.5" x="158" y="304" width="86" height="56" rx="2"/>
+<rect class="f-panel st" x="166.0" y="334" width="70" height="18"/><text class="tm" x="201.0" y="347" font-size="10.5" text-anchor="middle">2207-410</text>
+<rect class="f-bin s" stroke-width="2.5" x="256" y="304" width="86" height="56" rx="2"/>
+<rect class="f-panel st" x="264.0" y="334" width="70" height="18"/><text class="tm" x="299.0" y="347" font-size="10.5" text-anchor="middle">9015-001</text>
+<rect class="f-bin s" stroke-width="2.5" x="354" y="304" width="86" height="56" rx="2"/>
+<rect class="f-panel st" x="362.0" y="334" width="70" height="18"/><text class="tm" x="397.0" y="347" font-size="10.5" text-anchor="middle">9015-002</text>
+        <rect class="f-shelf" x="40" y="60" width="12" height="340"/><rect class="f-shelf" x="440" y="60" width="12" height="340"/>
+        <rect class="f-shelf" x="40" y="140" width="412" height="10"/><rect class="f-shelf" x="40" y="250" width="412" height="10"/><rect class="f-shelf" x="40" y="360" width="412" height="10"/>
+        <path class="arm" d="M560 293 L566 350"/><circle class="f-skin" cx="566" cy="352" r="7"/>
+        <use href="#op" transform="translate(540 400) scale(-1 1)"/>
+        <g transform="rotate(-10 452 262)">
+          <rect class="f-panel st" x="432" y="236" width="40" height="54"/>
+          <line class="ln" x1="438" y1="248" x2="466" y2="248"/><line class="ln" x1="438" y1="258" x2="462" y2="258"/><line class="ln" x1="438" y1="268" x2="466" y2="268"/><line class="ln" x1="438" y1="278" x2="458" y2="278"/>
+        </g>
+        <path class="arm" d="M520 293 L494 284 L474 272"/><circle class="f-skin" cx="470" cy="270" r="7"/>
+        <rect class="f-panel s" x="590" y="24" width="196" height="112" rx="3"/>
+        <text class="th" x="604" y="52" font-size="19">① Le bon numéro ?</text>
+        <text class="tm" x="604" y="78" font-size="12.5">Bon : 7104-220-A</text>
+        <text class="tm" x="604" y="98" font-size="12.5">Bac : 7104-220-A <tspan class="c-good" font-weight="600">✓</tspan></text>
+        <text class="tbad" x="604" y="124" font-size="17">voisin : 7104-220-B !</text>
+        <rect class="f-panel s" x="590" y="148" width="196" height="86" rx="3"/>
+        <text class="th" x="604" y="176" font-size="19">② La bonne quantité ?</text>
+        <g>
+          <circle class="f-shelf st" cx="614" cy="206" r="9"/><circle class="f-panel" cx="614" cy="206" r="3.5"/>
+          <circle class="f-shelf st" cx="639" cy="206" r="9"/><circle class="f-panel" cx="639" cy="206" r="3.5"/>
+          <circle class="f-shelf st" cx="664" cy="206" r="9"/><circle class="f-panel" cx="664" cy="206" r="3.5"/>
+          <circle class="f-shelf st" cx="689" cy="206" r="9"/><circle class="f-panel" cx="689" cy="206" r="3.5"/>
+        </g>
+        <text class="tm" x="710" y="211" font-size="15">4 / 4 <tspan class="c-good" font-weight="600">✓</tspan></text>
+      </svg>
+    </figure>
+    <div class="caption">
+      <p class="kicker">Étape 3 · cueillir</p>
+      <h2>Trouver la pièce et compter</h2>
+      <p>Pour chaque ligne du bon, l'opérateur fait deux vérifications à la main&nbsp;: le numéro du bac correspond-il au numéro demandé, et a-t-il pris la bonne quantité&nbsp;?</p>
+      <div class="offscreen">
+        <h3>Hors champ</h3>
+        <p>Des numéros presque identiques peuvent se trouver côte à côte sur la même tablette. Tout repose sur l'attention de l'opérateur&nbsp;: le système ne vérifie rien à ce moment-là.</p>
+      </div>
+      <ul class="tags"><li>Vérification visuelle seulement</li><li>Erreur de pièce ou de quantité possible</li></ul>
+    </div>
+  </section>
+
+  <!-- PLAN 4 -->
+  <section class="scene" data-act="1" data-n="4" aria-label="Plan 4" hidden>
+    <figure class="frame" style="margin:0">
+      <div class="slug"><b>Acte 1 · Plan 04 / 07</b><span>Int. magasin · allée B, emplacement B-07</span></div>
+      <svg viewBox="0 0 800 450" role="img" aria-label="Le bac de l'emplacement B-07 est vide. L'opérateur retourne au poste vérifier le stock, avec deux issues possibles.">
+        <line class="s" x1="20" y1="400" x2="780" y2="400"/>
+        <line class="s" x1="166" y1="22" x2="166" y2="10"/>
+        <rect class="f-acc s" x="96" y="22" width="140" height="30" rx="3"/>
+        <text class="td on-acc" x="166" y="44" font-size="19" text-anchor="middle" letter-spacing="1">ALLÉE B</text>
+        <rect class="f-shelf st" x="56" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="74" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="93" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="138" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="156" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="175" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="220" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="238" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="257" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="138" y="186" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="156" y="186" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="175" y="186" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="220" y="186" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="238" y="186" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="257" y="186" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="56" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="74" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="93" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="138" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="156" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="175" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="220" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="238" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="257" y="296" width="12" height="12" rx="3"/>
+<rect class="f-bin s" stroke-width="2.5" x="46" y="84" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="51.0" y="114" width="66" height="18"/><text class="tm" x="84.0" y="127" font-size="10.5" text-anchor="middle">5521-080</text>
+<rect class="f-bin s" stroke-width="2.5" x="128" y="84" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="133.0" y="114" width="66" height="18"/><text class="tm" x="166.0" y="127" font-size="10.5" text-anchor="middle">5521-082</text>
+<rect class="f-bin s" stroke-width="2.5" x="210" y="84" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="215.0" y="114" width="66" height="18"/><text class="tm" x="248.0" y="127" font-size="10.5" text-anchor="middle">5521-085</text>
+<rect class="f-bin" fill-opacity=".35" x="46" y="194" width="76" height="56" style="stroke:var(--bad);stroke-width:2.5;stroke-dasharray:6 5"/>
+<rect class="f-panel st" x="51.0" y="224" width="66" height="18"/><text class="tm" x="84.0" y="237" font-size="10.5" text-anchor="middle">5521-090</text>
+<rect class="f-bin s" stroke-width="2.5" x="128" y="194" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="133.0" y="224" width="66" height="18"/><text class="tm" x="166.0" y="237" font-size="10.5" text-anchor="middle">5521-092</text>
+<rect class="f-bin s" stroke-width="2.5" x="210" y="194" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="215.0" y="224" width="66" height="18"/><text class="tm" x="248.0" y="237" font-size="10.5" text-anchor="middle">5521-094</text>
+<rect class="f-bin s" stroke-width="2.5" x="46" y="304" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="51.0" y="334" width="66" height="18"/><text class="tm" x="84.0" y="347" font-size="10.5" text-anchor="middle">6600-010</text>
+<rect class="f-bin s" stroke-width="2.5" x="128" y="304" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="133.0" y="334" width="66" height="18"/><text class="tm" x="166.0" y="347" font-size="10.5" text-anchor="middle">6600-012</text>
+<rect class="f-bin s" stroke-width="2.5" x="210" y="304" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="215.0" y="334" width="66" height="18"/><text class="tm" x="248.0" y="347" font-size="10.5" text-anchor="middle">6600-015</text>
+        <rect class="f-shelf" x="30" y="60" width="12" height="340"/><rect class="f-shelf" x="290" y="60" width="12" height="340"/>
+        <rect class="f-shelf" x="30" y="140" width="272" height="10"/><rect class="f-shelf" x="30" y="250" width="272" height="10"/><rect class="f-shelf" x="30" y="360" width="272" height="10"/>
+        <text class="tm c-bad" x="84" y="186" font-size="12" font-weight="600" text-anchor="middle">B-07 · vide</text>
+        <use href="#op" transform="translate(370 400) scale(-1 1)"/>
+        <path class="arm" d="M350 293 L332 270 L324 250"/><circle class="f-skin" cx="323" cy="246" r="7"/>
+        <path class="arm" d="M390 293 L408 270 L416 250"/><circle class="f-skin" cx="417" cy="246" r="7"/>
+        <circle class="f-panel s" cx="370" cy="196" r="25"/><circle class="f-panel st" cx="366" cy="230" r="4"/>
+        <text class="tbad" x="370" y="209" font-size="36" text-anchor="middle">?</text>
+        <path class="s dash" stroke-width="2" d="M410 388 C478 388 508 330 516 232" marker-end="url(#ah)"/>
+        <text class="th" x="420" y="428" font-size="17">retour au poste</text>
+        <rect class="f-frame" x="512" y="208" width="16" height="16"/>
+        <rect class="f-frame" x="470" y="140" width="100" height="70" rx="6"/>
+        <rect class="f-screen" x="477" y="147" width="86" height="54" rx="3"/>
+        <text class="tsm" x="520" y="170" font-size="12" text-anchor="middle">Stock ?</text>
+        <text class="tsmu" x="520" y="189" font-size="10" text-anchor="middle">5521-090</text>
+        <path class="s" stroke-width="2" fill="none" d="M574 162 Q586 112 598 100" marker-end="url(#ah)"/>
+        <path class="s" stroke-width="2" fill="none" d="M574 190 Q586 280 598 300" marker-end="url(#ah)"/>
+        <rect class="f-panel s" x="602" y="40" width="184" height="122" rx="3"/>
+        <rect class="f-acc" x="603.5" y="41.5" width="181" height="30"/>
+        <line class="s" x1="602" y1="72" x2="786" y2="72"/>
+        <text class="td on-acc" x="614" y="63" font-size="16.5" letter-spacing=".5">A · STOCK AILLEURS</text>
+        <text class="tb" x="614" y="96" font-size="13">En réserve ou à un autre</text>
+        <text class="tb" x="614" y="114" font-size="13">emplacement.</text>
+        <text class="th" x="614" y="146" font-size="19">→ repartir le chercher</text>
+        <rect class="f-panel s" x="602" y="250" width="184" height="122" rx="3"/>
+        <rect class="f-bad" x="603.5" y="251.5" width="181" height="30"/>
+        <line class="s" x1="602" y1="282" x2="786" y2="282"/>
+        <text class="td on-bad" x="614" y="273" font-size="16.5" letter-spacing=".5">B · ÉPUISÉ</text>
+        <text class="tb" x="614" y="306" font-size="13">Plus de stock nulle part.</text>
+        <text class="th" x="614" y="338" font-size="19">→ la ligne reste</text>
+        <text class="th" x="614" y="360" font-size="19">incomplète</text>
+      </svg>
+    </figure>
+    <div class="caption">
+      <p class="kicker">Étape 3 bis · imprévu</p>
+      <h2>L'emplacement est vide</h2>
+      <p>Parfois, l'opérateur découvre sur place que la pièce n'est plus à son emplacement par défaut. Il doit retourner au poste pour consulter le stock.</p>
+      <div class="offscreen">
+        <h3>Hors champ</h3>
+        <p><strong>Cas A&nbsp;:</strong> il reste du stock en réserve ou ailleurs. L'opérateur repart le chercher, ce qui ajoute un trajet.</p>
+        <p><strong>Cas B&nbsp;:</strong> la pièce est réellement épuisée. La ligne ne pourra pas être complétée.</p>
+        <p>Dans les deux cas, l'information arrive après le déplacement, alors qu'elle existait déjà dans le système.</p>
+      </div>
+      <ul class="tags"><li>Rupture découverte sur place</li><li>Aller-retour imprévu au poste</li></ul>
+    </div>
+  </section>
+
+  <!-- PLAN 5 -->
+  <section class="scene" data-act="1" data-n="5" aria-label="Plan 5" hidden>
+    <figure class="frame" style="margin:0">
+      <div class="slug"><b>Acte 1 · Plan 05 / 07</b><span>Plan du magasin · vue de dessus</span></div>
+      <svg viewBox="0 0 800 450" role="img" aria-label="Vue de dessus du magasin. Le trajet suit l'ordre imprimé : allée B, puis Z au fond, retour en B, puis F, puis A.">
+        <rect class="f-floor s" x="30" y="30" width="740" height="390" rx="6"/>
+        <rect class="f-shelf" x="120" y="95" width="30" height="235" rx="2"/><text class="td" x="135" y="88" font-size="20" text-anchor="middle">A</text>
+<rect class="f-shelf" x="195" y="95" width="30" height="235" rx="2"/><text class="td" x="210" y="88" font-size="20" text-anchor="middle">B</text>
+<rect class="f-shelf" x="270" y="95" width="30" height="235" rx="2"/><text class="td" x="285" y="88" font-size="20" text-anchor="middle">C</text>
+<rect class="f-shelf" x="345" y="95" width="30" height="235" rx="2"/><text class="td" x="360" y="88" font-size="20" text-anchor="middle">D</text>
+<rect class="f-shelf" x="420" y="95" width="30" height="235" rx="2"/><text class="td" x="435" y="88" font-size="20" text-anchor="middle">E</text>
+<rect class="f-shelf" x="495" y="95" width="30" height="235" rx="2"/><text class="td" x="510" y="88" font-size="20" text-anchor="middle">F</text>
+<rect class="f-shelf" x="680" y="95" width="30" height="235" rx="2"/><text class="td" x="695" y="88" font-size="20" text-anchor="middle">Z</text>
+        <text class="td" x="600" y="225" font-size="34" text-anchor="middle" style="fill:var(--ink-2)">G … Y</text>
+        <rect class="f-frame" x="42" y="340" width="34" height="22" rx="3"/>
+        <text class="th" x="59" y="333" font-size="16" text-anchor="middle">Poste</text>
+        <text class="tbad" x="210" y="62" font-size="18" text-anchor="middle">Allée B : deux visites</text>
+        <text class="tbad" x="660" y="62" font-size="18" text-anchor="middle">tout traverser pour une pièce</text>
+        <path class="route" pathLength="1" d="M82 366 H232 V300 V372 H717 V130 V378 H232 V200 V384 H532 V280 V390 H157 V150 V396 H82"/>
+        <circle class="f-acc st" cx="232" cy="300" r="13"/><text class="tm on-acc" x="232" y="304.5" font-size="13" font-weight="600" text-anchor="middle">1</text>
+<circle class="f-acc st" cx="717" cy="130" r="13"/><text class="tm on-acc" x="717" y="134.5" font-size="13" font-weight="600" text-anchor="middle">2</text>
+<circle class="f-acc st" cx="232" cy="200" r="13"/><text class="tm on-acc" x="232" y="204.5" font-size="13" font-weight="600" text-anchor="middle">3</text>
+<circle class="f-acc st" cx="532" cy="280" r="13"/><text class="tm on-acc" x="532" y="284.5" font-size="13" font-weight="600" text-anchor="middle">4</text>
+<circle class="f-acc st" cx="157" cy="150" r="13"/><text class="tm on-acc" x="157" y="154.5" font-size="13" font-weight="600" text-anchor="middle">5</text>
+        <line x1="40" y1="438" x2="76" y2="438" class="bad-line" stroke-width="4"/>
+        <text class="tb2" x="86" y="443" font-size="13">Trajet suivi, dans l'ordre imprimé</text>
+        <circle class="f-acc st" cx="370" cy="438" r="9"/><text class="tm on-acc" x="370" y="442" font-size="11" font-weight="600" text-anchor="middle">1</text>
+        <text class="tb2" x="386" y="443" font-size="13">Ligne du bon</text>
+      </svg>
+    </figure>
+    <div class="caption">
+      <p class="kicker">Étape 4 · item suivant</p>
+      <h2>Passer à l'item suivant</h2>
+      <p>L'opérateur suit les lignes dans l'ordre imprimé. Sur ce bon, il va en B, traverse tout le magasin jusqu'à Z, puis revient en B.</p>
+      <div class="offscreen">
+        <h3>Hors champ</h3>
+        <p>Le trajet n'est jamais regroupé par zone. Plus le bon a de lignes, plus les allers-retours s'additionnent. Les retours au poste du plan précédent s'ajoutent à ce trajet.</p>
+      </div>
+      <ul class="tags"><li>Trajet en zigzag</li><li>Même allée visitée deux fois</li></ul>
+      <button class="btn small" type="button" data-replay>Rejouer le trajet</button>
+    </div>
+  </section>
+
+  <!-- PLAN 6 -->
+  <section class="scene" data-act="1" data-n="6" aria-label="Plan 6" hidden>
+    <figure class="frame" style="margin:0">
+      <div class="slug"><b>Acte 1 · Plan 06 / 07</b><span>Int. magasin · retour au poste</span></div>
+      <svg viewBox="0 0 800 450" role="img" aria-label="De retour au poste, l'opérateur doit saisir les quantités trouvées et hésite : il ne se souvient plus exactement.">
+        <line class="s" x1="20" y1="400" x2="780" y2="400"/>
+        <rect class="f-shelf" x="40" y="300" width="400" height="14" rx="3"/>
+        <rect class="f-shelf" x="56" y="314" width="10" height="86"/><rect class="f-shelf" x="414" y="314" width="10" height="86"/>
+        <rect class="f-frame" x="222" y="272" width="26" height="22"/><rect class="f-frame" x="185" y="292" width="100" height="8" rx="3"/>
+        <rect class="f-frame" x="70" y="62" width="330" height="212" rx="10"/>
+        <rect class="f-screen" x="82" y="74" width="306" height="188" rx="4"/>
+        <text class="ts" x="98" y="100" font-size="14" font-weight="600">Confirmer le bon BC-24817</text>
+        <text class="tsmu" font-size="10" y="122"><tspan x="98">#</tspan><tspan x="116">PIÈCE</tspan><tspan x="300">TROUVÉ</tspan></text>
+        <text class="tsm" font-size="12" y="144"><tspan x="98">1</tspan><tspan x="116">7104-220-A</tspan></text><rect class="lm" x="300" y="130" width="64" height="19" rx="2"/>
+<text class="tsm" x="310" y="144" font-size="12">4</text>
+<text class="tsm" font-size="12" y="168"><tspan x="98">2</tspan><tspan x="116">3380-115</tspan></text><rect class="lm" x="300" y="154" width="64" height="19" rx="2" style="stroke:var(--acc);stroke-width:2"/>
+<line class="caret" x1="310" y1="157" x2="310" y2="170"/>
+<text class="tsm" font-size="12" y="192"><tspan x="98">3</tspan><tspan x="116">5521-090</tspan></text><rect class="lm" x="300" y="178" width="64" height="19" rx="2"/>
+<text class="tsm" font-size="12" y="216"><tspan x="98">4</tspan><tspan x="116">2207-410</tspan></text><rect class="lm" x="300" y="202" width="64" height="19" rx="2"/>
+<text class="tsm" font-size="12" y="240"><tspan x="98">5</tspan><tspan x="116">9015-002</tspan></text><rect class="lm" x="300" y="226" width="64" height="19" rx="2"/>
+        <circle class="f-panel s" cx="462" cy="58" r="20"/>
+        <line class="s" x1="462" y1="58" x2="462" y2="45"/><line class="s" x1="462" y1="58" x2="472" y2="62"/>
+        <text class="th2" x="462" y="102" font-size="16" text-anchor="middle">plus tard…</text>
+        <ellipse class="f-panel s" cx="655" cy="114" rx="134" ry="82"/>
+        <circle class="f-panel s" cx="550" cy="206" r="11"/><circle class="f-panel s" cx="533" cy="231" r="6"/>
+        <text class="th" x="655" y="84" font-size="20" text-anchor="middle">Ligne 2… j'en ai pris</text>
+        <text class="th" x="655" y="108" font-size="20" text-anchor="middle">2 ou 3 ?</text>
+        <text class="th" x="655" y="140" font-size="20" text-anchor="middle">Et le F-02, il en restait</text>
+        <text class="th" x="655" y="164" font-size="20" text-anchor="middle">ou pas ?</text>
+        <path class="arm" d="M540 293 L545 350"/><circle class="f-skin" cx="545" cy="352" r="7"/>
+        <use href="#op" transform="translate(520 400) scale(-1 1)"/>
+        <path class="arm" d="M500 293 L480 286 L497 278"/><circle class="f-skin" cx="502" cy="276" r="7"/>
+      </svg>
+    </figure>
+    <div class="caption">
+      <p class="kicker">Étape 5 · confirmer</p>
+      <h2>Confirmer au poste</h2>
+      <p>Une fois toutes les pièces cueillies, l'opérateur revient au poste et saisit les articles trouvés et leurs quantités.</p>
+      <div class="offscreen">
+        <h3>Hors champ</h3>
+        <p>Certaines pièces ont été prises plusieurs minutes plus tôt. L'opérateur doit se rappeler les quantités exactes et les ruptures rencontrées. Une erreur de mémoire entre directement dans le système et crée un écart entre le stock réel et le stock affiché.</p>
+      </div>
+      <ul class="tags"><li>Saisie de mémoire</li><li>Écart stock réel / système</li></ul>
+    </div>
+  </section>
+
+  <!-- PLAN 7 -->
+  <section class="scene" data-act="1" data-n="7" aria-label="Plan 7" hidden>
+    <figure class="frame" style="margin:0">
+      <div class="slug"><b>Acte 1 · Plan 07 / 07</b><span>Bilan</span></div>
+      <svg viewBox="0 0 800 450" role="img" aria-label="Avant : environ 15 minutes par bon. Après, avec le module Cueillette Magasin : environ 5 minutes.">
+        <text class="tm2" x="60" y="56" font-size="12" letter-spacing="1.5">TEMPS MOYEN PAR BON DE COMMANDE</text>
+        <text class="td" x="60" y="112" font-size="24" letter-spacing="1">AVANT</text>
+        <text class="td" x="740" y="112" font-size="36" text-anchor="end">≈ 15 min</text>
+        <rect class="f-frame" x="60" y="124" width="68" height="44"/>
+        <rect class="f-bad" x="128" y="124" width="272" height="44"/>
+        <rect class="f-acc" x="400" y="124" width="136" height="44"/>
+        <rect class="f-shelf" x="536" y="124" width="90.7" height="44"/>
+        <rect class="f-ink2" x="626.7" y="124" width="113.3" height="44"/>
+        <rect class="s" fill="none" x="60" y="124" width="680" height="44"/>
+        <g font-size="12.5">
+          <rect class="f-frame" x="60" y="186" width="14" height="14"/><text class="tb" x="80" y="198">Poste et impression</text>
+          <rect class="f-bad" x="215" y="186" width="14" height="14"/><text class="tb" x="235" y="198">Déplacements</text>
+          <rect class="f-acc" x="345" y="186" width="14" height="14"/><text class="tb" x="365" y="198">Vérifications</text>
+          <rect class="f-shelf" x="470" y="186" width="14" height="14"/><text class="tb" x="490" y="198">Retours au poste</text>
+          <rect class="f-ink2" x="615" y="186" width="14" height="14"/><text class="tb" x="635" y="198">Saisie finale</text>
+        </g>
+        <text class="tb2" x="60" y="230" font-size="12" font-style="italic">Répartition illustrative : seul le total d'environ 15 minutes est mesuré.</text>
+        <line class="ln" x1="60" y1="258" x2="740" y2="258"/>
+        <text class="td" x="60" y="302" font-size="24" letter-spacing="1">APRÈS</text>
+        <rect class="f-good" x="60" y="314" width="226.7" height="44"/>
+        <rect class="s" fill="none" x="60" y="314" width="226.7" height="44"/>
+        <line class="ln" x1="286.7" y1="336" x2="740" y2="336" stroke-dasharray="4 6"/>
+        <text class="td" x="304" y="306" font-size="36">≈ 5 min</text>
+        <text class="th2" x="60" y="390" font-size="19">avec le module Cueillette Magasin (acte 2)</text>
+        <text class="td c-good" x="740" y="306" font-size="36" text-anchor="end">3× plus rapide</text>
+      </svg>
+    </figure>
+    <div class="caption">
+      <p class="kicker">Bilan</p>
+      <h2>Environ 15 minutes par bon</h2>
+      <p>Mis bout à bout, ce parcours prenait environ 15 minutes par bon. Le module Cueillette Magasin l'a ramené à environ 5 minutes.</p>
+      <div class="offscreen">
+        <h3>Les cinq points de friction</h3>
+        <ol class="recap">
+          <li><a href="#plan-2" data-go="2">P2</a><span>Ordre des lignes qui ne suit pas le magasin</span></li>
+          <li><a href="#plan-3" data-go="3">P3</a><span>Vérification de la pièce et de la quantité à l'œil</span></li>
+          <li><a href="#plan-4" data-go="4">P4</a><span>Rupture découverte une fois sur place</span></li>
+          <li><a href="#plan-5" data-go="5">P5</a><span>Trajet en zigzag et allers-retours</span></li>
+          <li><a href="#plan-6" data-go="6">P6</a><span>Confirmation saisie de mémoire, après coup</span></li>
+        </ol>
+      </div>
+      <p style="color:var(--ink-2);font-size:15px">L'acte 2 montre comment l'application répond à chacun.</p>
+    </div>
+  </section>
+  
+
+<section class="scene" data-act="2" data-n="1" aria-label="Plan 1" hidden>
+<figure class="frame" style="margin:0"><div class="slug"><b>Acte 2 · Plan 01 / 08</b><span>En coulisse · serveur</span></div>
+<svg viewBox="0 0 800 450" role="img" aria-label="Schéma : les lignes du bon, le plan du magasin et la position de départ entrent dans un agent IA GPT-4o. Le code C# valide la réponse ; sinon, l'ordre d'origine est gardé."><rect class="f-panel s" x="24" y="40" width="186" height="96" rx="3"/><rect class="f-frame" x="25.5" y="41.5" width="183" height="26"/><line class="s" x1="24" y1="68" x2="210" y2="68"/><text class="td on-bad" x="34" y="60" font-size="15.5" letter-spacing=".5">LIGNES DU BON</text><text class="tm" x="36" y="90" font-size="10.5">1 7104-220-A  B-03</text><text class="tm" x="36" y="105" font-size="10.5">2 3380-115    Z-11</text><text class="tm" x="36" y="120" font-size="10.5">3 5521-090    B-07</text><rect class="f-panel s" x="24" y="160" width="186" height="96" rx="3"/><rect class="f-frame" x="25.5" y="161.5" width="183" height="26"/><line class="s" x1="24" y1="188" x2="210" y2="188"/><text class="td on-bad" x="34" y="180" font-size="15.5" letter-spacing=".5">PLAN DU MAGASIN</text><rect class="f-shelf" x="40" y="200" width="10" height="44"/><rect class="f-shelf" x="62" y="200" width="10" height="44"/><rect class="f-shelf" x="84" y="200" width="10" height="44"/><rect class="f-shelf" x="106" y="200" width="10" height="44"/><rect class="f-shelf" x="128" y="200" width="10" height="44"/><rect class="f-shelf" x="150" y="200" width="10" height="44"/><rect class="f-shelf" x="172" y="200" width="10" height="44"/><rect class="f-panel s" x="24" y="280" width="186" height="96" rx="3"/><rect class="f-frame" x="25.5" y="281.5" width="183" height="26"/><line class="s" x1="24" y1="308" x2="210" y2="308"/><text class="td on-bad" x="34" y="300" font-size="15.5" letter-spacing=".5">POSITION DE DÉPART</text><rect class="f-frame" x="40" y="326" width="28" height="20" rx="3"/><text class="tb" x="80" y="341" font-size="13">Poste du magasin</text><path class="s" stroke-width="2" fill="none" d="M212 88 Q240 88 256 170" marker-end="url(#ah)"/><path class="s" stroke-width="2" fill="none" d="M212 208 L254 208" marker-end="url(#ah)"/><path class="s" stroke-width="2" fill="none" d="M212 328 Q240 328 256 246" marker-end="url(#ah)"/><rect class="f-panel s" x="258" y="130" width="182" height="156" rx="6"/><rect class="f-acc" x="259.5" y="131.5" width="179" height="30"/><line class="s" x1="258" y1="162" x2="440" y2="162"/><text class="td on-acc" x="270" y="153" font-size="17" letter-spacing=".5">AGENT IA</text><text class="tb" x="270" y="186" font-size="13" font-weight="600">Semantic Kernel</text><text class="tb" x="270" y="205" font-size="12">GPT-4o · temp. basse</text><text class="th2" x="270" y="236" font-size="16">« Réordonne ces lignes.</text><text class="th2" x="270" y="257" font-size="16">N'en ajoute aucune. »</text><text class="tm2" x="270" y="276" font-size="10">sortie : liste ordonnée</text><path class="s" stroke-width="2" fill="none" d="M442 208 L470 208" marker-end="url(#ah)"/><path class="f-panel s" d="M540 150 L604 208 L540 266 L476 208 Z"/><text class="tb" x="540" y="203" font-size="12.5" font-weight="600" text-anchor="middle">Validation C#</text><text class="tb2" x="540" y="221" font-size="11" text-anchor="middle">mêmes lignes ?</text><path class="s" stroke-width="2" fill="none" d="M560 168 Q580 110 616 98" marker-end="url(#ah)"/><text class="th c-good" x="556" y="130" font-size="17" text-anchor="end">oui</text><path class="s" stroke-width="2" fill="none" d="M560 248 Q580 306 616 318" marker-end="url(#ah)"/><text class="th" x="556" y="300" font-size="17" text-anchor="end" style="fill:var(--bad)">non / échec</text><rect class="f-panel s" x="618" y="40" width="166" height="118" rx="3"/><rect class="f-good" x="619.5" y="41.5" width="163" height="26"/><line class="s" x1="618" y1="68" x2="784" y2="68"/><text class="td on-bad" x="628" y="60" font-size="15.5" letter-spacing=".5">ORDRE OPTIMISÉ</text><text class="tm" x="630" y="88" font-size="11">1  A-05</text><text class="tm" x="630" y="103" font-size="11">2  B-03</text><text class="tm" x="630" y="118" font-size="11">3  B-07</text><text class="tm" x="630" y="133" font-size="11">4  F-02</text><text class="tm" x="630" y="148" font-size="11">5  Z-11</text><rect class="f-panel s" x="618" y="262" width="166" height="110" rx="3"/><rect class="f-shelf" x="619.5" y="263.5" width="163" height="26"/><line class="s" x1="618" y1="290" x2="784" y2="290"/><text class="td on-bad" x="628" y="282" font-size="15.5" letter-spacing=".5">REPLI</text><text class="tb" x="630" y="312" font-size="12.5">Ordre d'origine</text><text class="tb" x="630" y="330" font-size="12.5">du bon, sans IA.</text><text class="th2" x="630" y="358" font-size="15">aucun blocage</text><text class="th2" x="400" y="428" font-size="18" text-anchor="middle">Calculé à l'avance, avant que l'opérateur ouvre le bon.</text></svg></figure>
+<div class="caption"><p class="kicker">Étape 0 · en coulisse</p><h2>L'agent ordonne le bon à l'avance</h2><p>Avant même que l'opérateur ouvre le bon, un agent IA (Semantic Kernel et GPT-4o) reçoit les lignes du bon, le plan du magasin et la position de départ. Il renvoie les lignes dans l'ordre du trajet.</p>
+<div class="offscreen"><h3>Ce qui a été corrigé</h3><p>Le modèle renvoyait parfois des lignes qui n'étaient pas dans le bon de départ. Le prompt a été resserré, et la température gardée basse pour obtenir des résultats constants.</p><p>Le code C# vérifie ensuite la réponse. Une donnée inconnue ou un appel en échec fait basculer le bon sur son ordre d'origine. L'IA améliore le trajet, mais la cueillette n'en dépend jamais.</p></div><ul class="tags good"><li>Répond à acte 1 · P2 : ordre d'impression</li><li>Repli sans IA</li></ul></div></section>
+<section class="scene" data-act="2" data-n="2" aria-label="Plan 2" hidden>
+<figure class="frame" style="margin:0"><div class="slug"><b>Acte 2 · Plan 02 / 08</b><span>Int. magasin · terminal Zebra</span></div>
+<svg viewBox="0 0 800 450" role="img" aria-label="L'opérateur ouvre un bon sur son terminal Zebra. Écran agrandi : la liste des bons à préparer, chacun avec son trajet prêt."><line class="s" x1="20" y1="400" x2="780" y2="400"/><rect class="f-shelf st" x="56" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="74" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="93" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="138" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="156" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="175" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="220" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="238" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="257" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="56" y="186" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="74" y="186" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="93" y="186" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="138" y="186" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="156" y="186" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="175" y="186" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="220" y="186" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="238" y="186" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="257" y="186" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="56" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="74" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="93" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="138" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="156" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="175" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="220" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="238" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="257" y="296" width="12" height="12" rx="3"/>
+<rect class="f-bin s" opacity=".55" stroke-width="2.5" x="46" y="84" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="51.0" y="114" width="66" height="18"/><text class="tm" x="84.0" y="127" font-size="10.5" text-anchor="middle">7104-218</text>
+<rect class="f-bin s" opacity=".55" stroke-width="2.5" x="128" y="84" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="133.0" y="114" width="66" height="18"/><text class="tm" x="166.0" y="127" font-size="10.5" text-anchor="middle">7104-219</text>
+<rect class="f-bin s" opacity=".55" stroke-width="2.5" x="210" y="84" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="215.0" y="114" width="66" height="18"/><text class="tm" x="248.0" y="127" font-size="10.5" text-anchor="middle">3380-112</text>
+<rect class="f-bin s" opacity=".55" stroke-width="2.5" x="46" y="194" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="51.0" y="224" width="66" height="18"/><text class="tm" x="84.0" y="237" font-size="10.5" text-anchor="middle">7104-220-A</text>
+<rect class="f-bin s" opacity=".55" stroke-width="2.5" x="128" y="194" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="133.0" y="224" width="66" height="18"/><text class="tm" x="166.0" y="237" font-size="10.5" text-anchor="middle">7104-220-B</text>
+<rect class="f-bin s" opacity=".55" stroke-width="2.5" x="210" y="194" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="215.0" y="224" width="66" height="18"/><text class="tm" x="248.0" y="237" font-size="10.5" text-anchor="middle">5521-088</text>
+<rect class="f-bin s" opacity=".55" stroke-width="2.5" x="46" y="304" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="51.0" y="334" width="66" height="18"/><text class="tm" x="84.0" y="347" font-size="10.5" text-anchor="middle">2207-405</text>
+<rect class="f-bin s" opacity=".55" stroke-width="2.5" x="128" y="304" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="133.0" y="334" width="66" height="18"/><text class="tm" x="166.0" y="347" font-size="10.5" text-anchor="middle">2207-410</text>
+<rect class="f-bin s" opacity=".55" stroke-width="2.5" x="210" y="304" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="215.0" y="334" width="66" height="18"/><text class="tm" x="248.0" y="347" font-size="10.5" text-anchor="middle">9015-001</text><rect class="f-shelf" x="30" y="60" width="12" height="340"/><rect class="f-shelf" x="290" y="60" width="12" height="340"/><rect class="f-shelf" x="30" y="140" width="272" height="10"/><rect class="f-shelf" x="30" y="250" width="272" height="10"/><rect class="f-shelf" x="30" y="360" width="272" height="10"/><path class="arm" d="M340 293 L336 350"/><circle class="f-skin" cx="336" cy="352" r="7"/><use href="#op" transform="translate(360 400)"/><path class="arm" d="M380 293 L398 278 L402 264"/><rect class="f-frame" x="396" y="236" width="16" height="28" rx="3"/><rect class="f-acc" x="399" y="241" width="10" height="12" rx="1"/><circle class="f-skin" cx="403" cy="262" r="7"/><path class="s dash" stroke-width="2" d="M414 242 L546 170"/>
+<rect class="f-frame" x="548" y="22" width="220" height="404" rx="24"/>
+<rect class="f-pants" x="608" y="12" width="100" height="16" rx="5"/><rect class="f-bad" x="638" y="14" width="40" height="5" rx="2"/>
+<rect class="f-panel" x="562" y="48" width="192" height="334" rx="4"/>
+<rect class="f-pants" x="600" y="400" width="20" height="8" rx="4"/><rect class="f-pants" x="648" y="400" width="20" height="8" rx="4"/><rect class="f-pants" x="696" y="400" width="20" height="8" rx="4"/>
+<rect class="f-acc" x="562" y="48" width="192" height="32"/><text class="tb on-acc" x="574" y="69" font-size="12.5" font-weight="600">Bons à préparer</text><rect class="f-floor st" x="570" y="94" width="176" height="62" rx="6" style="stroke:var(--acc);stroke-width:2.5"/><text class="tm" x="582" y="118" font-size="13.5" font-weight="600">BC-24817</text><text class="tb2" x="582" y="138" font-size="11.5">5 lignes · trajet prêt</text><text class="c-good" x="728" y="131" font-size="18" font-family="IBM Plex Sans, sans-serif" text-anchor="middle">✓</text><rect class="f-floor st" x="570" y="168" width="176" height="62" rx="6"/><text class="tm" x="582" y="192" font-size="13.5" font-weight="600">BC-24820</text><text class="tb2" x="582" y="212" font-size="11.5">2 lignes · trajet prêt</text><text class="c-good" x="728" y="205" font-size="18" font-family="IBM Plex Sans, sans-serif" text-anchor="middle">✓</text><rect class="f-floor st" x="570" y="242" width="176" height="62" rx="6"/><text class="tm" x="582" y="266" font-size="13.5" font-weight="600">BC-24823</text><text class="tb2" x="582" y="286" font-size="11.5">4 lignes · trajet prêt</text><text class="c-good" x="728" y="279" font-size="18" font-family="IBM Plex Sans, sans-serif" text-anchor="middle">✓</text><circle cx="700" cy="125" r="15" fill="none" style="stroke:var(--acc);stroke-width:3"/><circle cx="700" cy="125" r="23" fill="none" style="stroke:var(--acc);stroke-width:1.5;opacity:.6"/><text class="tb2" x="574" y="368" font-size="11">Ordre calculé à l'avance</text><text class="th" x="430" y="78" font-size="19">1 toucher</text><path class="s dash" stroke-width="2" d="M500 84 Q560 96 676 120" marker-end="url(#ah)"/></svg></figure>
+<div class="caption"><p class="kicker">Étape 1 · ouvrir</p><h2>Ouvrir le bon sur le Zebra</h2><p>L'opérateur n'imprime plus rien. Sur son Zebra, un terminal portable avec lecteur de code-barres, il voit les bons à préparer et ouvre le premier d'un toucher.</p>
+<div class="offscreen"><h3>Hors champ</h3><p>L'interface est volontairement épurée&nbsp;: une information principale par écran et le moins de touchers possible. L'opérateur travaille debout, souvent une pièce dans l'autre main.</p></div><ul class="tags good"><li>Remplace la feuille imprimée</li><li>Information toujours à jour</li></ul></div></section>
+<section class="scene" data-act="2" data-n="3" aria-label="Plan 3" hidden>
+<figure class="frame" style="margin:0"><div class="slug"><b>Acte 2 · Plan 03 / 08</b><span>Plan du magasin · vue de dessus</span></div>
+<svg viewBox="0 0 800 450" role="img" aria-label="Vue de dessus : le nouveau trajet passe par A, puis deux fois de suite en B, puis F, puis Z. L'ancien trajet en zigzag est affiché en pointillé."><rect class="f-floor s" x="30" y="30" width="740" height="390" rx="6"/><rect class="f-shelf" x="120" y="95" width="30" height="235" rx="2"/><text class="td" x="135" y="88" font-size="20" text-anchor="middle">A</text><rect class="f-shelf" x="195" y="95" width="30" height="235" rx="2"/><text class="td" x="210" y="88" font-size="20" text-anchor="middle">B</text><rect class="f-shelf" x="270" y="95" width="30" height="235" rx="2"/><text class="td" x="285" y="88" font-size="20" text-anchor="middle">C</text><rect class="f-shelf" x="345" y="95" width="30" height="235" rx="2"/><text class="td" x="360" y="88" font-size="20" text-anchor="middle">D</text><rect class="f-shelf" x="420" y="95" width="30" height="235" rx="2"/><text class="td" x="435" y="88" font-size="20" text-anchor="middle">E</text><rect class="f-shelf" x="495" y="95" width="30" height="235" rx="2"/><text class="td" x="510" y="88" font-size="20" text-anchor="middle">F</text><rect class="f-shelf" x="680" y="95" width="30" height="235" rx="2"/><text class="td" x="695" y="88" font-size="20" text-anchor="middle">Z</text><text class="td" x="600" y="225" font-size="34" text-anchor="middle" style="fill:var(--ink-2)">G … Y</text><rect class="f-frame" x="42" y="340" width="34" height="22" rx="3"/><text class="th" x="59" y="333" font-size="16" text-anchor="middle">Poste</text><path class="ghost" d="M82 366 H232 V300 V372 H717 V130 V378 H232 V200 V384 H532 V280 V390 H157 V150 V396 H82"/><path class="route good" pathLength="1" d="M82 370 H157 V150 V370 H232 V200 V370 H532 V280 V370 H717 V130"/><circle class="f-acc st" cx="157" cy="150" r="13"/><text class="tm on-acc" x="157" y="154.5" font-size="13" font-weight="600" text-anchor="middle">1</text><circle class="f-acc st" cx="232" cy="300" r="13"/><text class="tm on-acc" x="232" y="304.5" font-size="13" font-weight="600" text-anchor="middle">2</text><circle class="f-acc st" cx="232" cy="200" r="13"/><text class="tm on-acc" x="232" y="204.5" font-size="13" font-weight="600" text-anchor="middle">3</text><circle class="f-acc st" cx="532" cy="280" r="13"/><text class="tm on-acc" x="532" y="284.5" font-size="13" font-weight="600" text-anchor="middle">4</text><circle class="f-acc st" cx="717" cy="130" r="13"/><text class="tm on-acc" x="717" y="134.5" font-size="13" font-weight="600" text-anchor="middle">5</text><text class="th c-good" x="210" y="62" font-size="18" text-anchor="middle">Allée B : une seule visite</text><text class="th c-good" x="660" y="62" font-size="18" text-anchor="middle">Z en dernier, une seule fois</text><line x1="40" y1="438" x2="76" y2="438" style="stroke:var(--good);stroke-width:4;stroke-linecap:round"/><text class="tb2" x="86" y="443" font-size="13">Trajet ordonné par l'agent</text><line class="ghost" x1="330" y1="438" x2="366" y2="438"/><text class="tb2" x="376" y="443" font-size="13">Ancien trajet</text><circle class="f-acc st" cx="520" cy="438" r="9"/><text class="tm on-acc" x="520" y="442" font-size="11" font-weight="600" text-anchor="middle">1</text><text class="tb2" x="536" y="443" font-size="13">Ordre sur le Zebra</text></svg></figure>
+<div class="caption"><p class="kicker">Étape 2 · se déplacer</p><h2>Suivre le trajet ordonné</h2><p>Les lignes arrivent dans l'ordre du trajet&nbsp;: A, puis les deux emplacements de B à la suite, puis F, puis Z. Chaque allée n'est visitée qu'une fois.</p>
+<div class="offscreen"><h3>Hors champ</h3><p>Pour la v1, l'agent ordonne seulement les lignes à partir du plan et de la position de départ. D'autres critères d'optimisation avaient été envisagés&nbsp;; ils ont été mis de côté pour livrer une première version fiable.</p></div><ul class="tags good"><li>Répond à acte 1 · P5 : trajet en zigzag</li></ul><button class="btn small" type="button" data-replay>Rejouer le trajet</button></div></section>
+<section class="scene" data-act="2" data-n="4" aria-label="Plan 4" hidden>
+<figure class="frame" style="margin:0"><div class="slug"><b>Acte 2 · Plan 04 / 08</b><span>Int. magasin · allée B, emplacement B-03</span></div>
+<svg viewBox="0 0 800 450" role="img" aria-label="L'opérateur scanne le code-barres du bac. Écran agrandi : la pièce est confirmée."><line class="s" x1="20" y1="400" x2="780" y2="400"/><line class="s" x1="166" y1="22" x2="166" y2="10"/><rect class="f-acc s" x="96" y="22" width="140" height="30" rx="3"/><text class="td on-acc" x="166" y="44" font-size="19" text-anchor="middle" letter-spacing="1">ALLÉE B</text><rect class="f-shelf st" x="56" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="74" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="93" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="138" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="156" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="175" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="220" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="238" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="257" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="56" y="186" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="74" y="186" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="93" y="186" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="138" y="186" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="156" y="186" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="175" y="186" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="220" y="186" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="238" y="186" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="257" y="186" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="56" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="74" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="93" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="138" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="156" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="175" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="220" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="238" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="257" y="296" width="12" height="12" rx="3"/>
+<rect class="f-bin s" stroke-width="2.5" x="46" y="84" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="51.0" y="114" width="66" height="18"/><text class="tm" x="84.0" y="127" font-size="10.5" text-anchor="middle">7104-218</text>
+<rect class="f-bin s" stroke-width="2.5" x="128" y="84" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="133.0" y="114" width="66" height="18"/><text class="tm" x="166.0" y="127" font-size="10.5" text-anchor="middle">7104-219</text>
+<rect class="f-bin s" stroke-width="2.5" x="210" y="84" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="215.0" y="114" width="66" height="18"/><text class="tm" x="248.0" y="127" font-size="10.5" text-anchor="middle">3380-112</text>
+<rect class="f-bin s" stroke-width="2.5" x="46" y="194" width="76" height="56" rx="2"/>
+<rect class="f-acc st" x="51.0" y="224" width="66" height="18"/><text class="tm on-acc" x="84.0" y="237" font-size="10.5" text-anchor="middle">7104-220-A</text>
+<rect class="f-bin s" stroke-width="2.5" x="128" y="194" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="133.0" y="224" width="66" height="18"/><text class="tm" x="166.0" y="237" font-size="10.5" text-anchor="middle">7104-220-B</text>
+<rect class="f-bin s" stroke-width="2.5" x="210" y="194" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="215.0" y="224" width="66" height="18"/><text class="tm" x="248.0" y="237" font-size="10.5" text-anchor="middle">5521-088</text>
+<rect class="f-bin s" stroke-width="2.5" x="46" y="304" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="51.0" y="334" width="66" height="18"/><text class="tm" x="84.0" y="347" font-size="10.5" text-anchor="middle">2207-405</text>
+<rect class="f-bin s" stroke-width="2.5" x="128" y="304" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="133.0" y="334" width="66" height="18"/><text class="tm" x="166.0" y="347" font-size="10.5" text-anchor="middle">2207-410</text>
+<rect class="f-bin s" stroke-width="2.5" x="210" y="304" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="215.0" y="334" width="66" height="18"/><text class="tm" x="248.0" y="347" font-size="10.5" text-anchor="middle">9015-001</text><rect class="f-shelf" x="30" y="60" width="12" height="340"/><rect class="f-shelf" x="290" y="60" width="12" height="340"/><rect class="f-shelf" x="30" y="140" width="272" height="10"/><rect class="f-shelf" x="30" y="250" width="272" height="10"/><rect class="f-shelf" x="30" y="360" width="272" height="10"/><polygon points="326,240 51,224 51,242" style="fill:var(--bad);fill-opacity:.22"/><line x1="326" y1="240" x2="51" y2="233" style="stroke:var(--bad);stroke-width:2"/><path class="arm" d="M400 293 L404 350"/><circle class="f-skin" cx="404" cy="352" r="7"/><use href="#op" transform="translate(380 400) scale(-1 1)"/><path class="arm" d="M360 293 L342 268 L336 254"/><rect class="f-frame" x="322" y="228" width="16" height="28" rx="3"/><rect class="f-acc" x="325" y="233" width="10" height="12" rx="1"/><circle class="f-skin" cx="334" cy="254" r="7"/><path class="s dash" stroke-width="2" d="M342 228 L546 150"/>
+<rect class="f-frame" x="548" y="22" width="220" height="404" rx="24"/>
+<rect class="f-pants" x="608" y="12" width="100" height="16" rx="5"/><rect class="f-bad" x="638" y="14" width="40" height="5" rx="2"/>
+<rect class="f-panel" x="562" y="48" width="192" height="334" rx="4"/>
+<rect class="f-pants" x="600" y="400" width="20" height="8" rx="4"/><rect class="f-pants" x="648" y="400" width="20" height="8" rx="4"/><rect class="f-pants" x="696" y="400" width="20" height="8" rx="4"/>
+<rect class="f-acc" x="562" y="48" width="192" height="32"/><text class="tb on-acc" x="574" y="69" font-size="12.5" font-weight="600">BC-24817 · ligne 2 / 5</text><text class="tm2" x="574" y="102" font-size="9.5" letter-spacing="1">EMPLACEMENT</text><text class="td" x="574" y="130" font-size="28">B-03</text><text class="tm2" x="574" y="154" font-size="9.5" letter-spacing="1">PIÈCE</text><text class="tm" x="574" y="174" font-size="15">7104-220-A</text><text class="tb2" x="574" y="192" font-size="11.5">Qté demandée : 4</text><rect class="f-good" x="570" y="210" width="176" height="66" rx="8"/><text class="on-bad" x="596" y="252" font-size="28" font-family="IBM Plex Sans, sans-serif" text-anchor="middle">✓</text><text class="on-bad" x="618" y="238" font-size="14" font-weight="600" font-family="IBM Plex Sans, sans-serif">Pièce confirmée</text><text class="on-bad" x="618" y="256" font-size="11" font-family="IBM Plex Sans, sans-serif">code-barres valide</text><rect x="570" y="290" width="176" height="56" rx="8" fill="none" style="stroke:var(--bad);stroke-width:2;stroke-dasharray:6 5"/><text class="tbad" x="582" y="313" font-size="16">Mauvais code ?</text><text class="tb" x="582" y="333" font-size="11.5">le Zebra signale l'erreur</text></svg></figure>
+<div class="caption"><p class="kicker">Étape 3 · vérifier</p><h2>Scanner pour vérifier</h2><p>Devant le bac, l'opérateur scanne le code-barres. Le Zebra compare le code au numéro demandé et confirme qu'il s'agit de la bonne pièce.</p>
+<div class="offscreen"><h3>Hors champ</h3><p>Deux numéros presque identiques côte à côte ne posent plus de risque&nbsp;: la vérification passe du regard au scan.</p></div><ul class="tags good"><li>Répond à acte 1 · P3 : vérification à l'œil</li></ul></div></section>
+<section class="scene" data-act="2" data-n="5" aria-label="Plan 5" hidden>
+<figure class="frame" style="margin:0"><div class="slug"><b>Acte 2 · Plan 05 / 08</b><span>Int. magasin · allée B, emplacement B-07</span></div>
+<svg viewBox="0 0 800 450" role="img" aria-label="Le bac B-07 est vide. Écran agrandi : stock prévu à l'emplacement par défaut et menu déroulant des autres emplacements avec leurs quantités."><line class="s" x1="20" y1="400" x2="780" y2="400"/><line class="s" x1="166" y1="22" x2="166" y2="10"/><rect class="f-acc s" x="96" y="22" width="140" height="30" rx="3"/><text class="td on-acc" x="166" y="44" font-size="19" text-anchor="middle" letter-spacing="1">ALLÉE B</text><rect class="f-shelf st" x="56" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="74" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="93" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="138" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="156" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="175" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="220" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="238" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="257" y="76" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="138" y="186" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="156" y="186" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="175" y="186" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="220" y="186" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="238" y="186" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="257" y="186" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="56" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="74" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="93" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="138" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="156" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="175" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="220" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="238" y="296" width="12" height="12" rx="3"/>
+<rect class="f-shelf st" x="257" y="296" width="12" height="12" rx="3"/>
+<rect class="f-bin s" stroke-width="2.5" x="46" y="84" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="51.0" y="114" width="66" height="18"/><text class="tm" x="84.0" y="127" font-size="10.5" text-anchor="middle">5521-080</text>
+<rect class="f-bin s" stroke-width="2.5" x="128" y="84" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="133.0" y="114" width="66" height="18"/><text class="tm" x="166.0" y="127" font-size="10.5" text-anchor="middle">5521-082</text>
+<rect class="f-bin s" stroke-width="2.5" x="210" y="84" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="215.0" y="114" width="66" height="18"/><text class="tm" x="248.0" y="127" font-size="10.5" text-anchor="middle">5521-085</text>
+<rect class="f-bin" fill-opacity=".35" x="46" y="194" width="76" height="56" style="stroke:var(--bad);stroke-width:2.5;stroke-dasharray:6 5"/>
+<rect class="f-panel st" x="51.0" y="224" width="66" height="18"/><text class="tm" x="84.0" y="237" font-size="10.5" text-anchor="middle">5521-090</text>
+<rect class="f-bin s" stroke-width="2.5" x="128" y="194" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="133.0" y="224" width="66" height="18"/><text class="tm" x="166.0" y="237" font-size="10.5" text-anchor="middle">5521-092</text>
+<rect class="f-bin s" stroke-width="2.5" x="210" y="194" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="215.0" y="224" width="66" height="18"/><text class="tm" x="248.0" y="237" font-size="10.5" text-anchor="middle">5521-094</text>
+<rect class="f-bin s" stroke-width="2.5" x="46" y="304" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="51.0" y="334" width="66" height="18"/><text class="tm" x="84.0" y="347" font-size="10.5" text-anchor="middle">6600-010</text>
+<rect class="f-bin s" stroke-width="2.5" x="128" y="304" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="133.0" y="334" width="66" height="18"/><text class="tm" x="166.0" y="347" font-size="10.5" text-anchor="middle">6600-012</text>
+<rect class="f-bin s" stroke-width="2.5" x="210" y="304" width="76" height="56" rx="2"/>
+<rect class="f-panel st" x="215.0" y="334" width="66" height="18"/><text class="tm" x="248.0" y="347" font-size="10.5" text-anchor="middle">6600-015</text><rect class="f-shelf" x="30" y="60" width="12" height="340"/><rect class="f-shelf" x="290" y="60" width="12" height="340"/><rect class="f-shelf" x="30" y="140" width="272" height="10"/><rect class="f-shelf" x="30" y="250" width="272" height="10"/><rect class="f-shelf" x="30" y="360" width="272" height="10"/><text class="tm c-bad" x="84" y="186" font-size="12" font-weight="600" text-anchor="middle">B-07 · vide</text><path class="arm" d="M350 293 L346 350"/><circle class="f-skin" cx="346" cy="352" r="7"/><use href="#op" transform="translate(370 400)"/><path class="arm" d="M390 293 L408 278 L412 264"/><rect class="f-frame" x="406" y="236" width="16" height="28" rx="3"/><rect class="f-acc" x="409" y="241" width="10" height="12" rx="1"/><circle class="f-skin" cx="413" cy="262" r="7"/><path class="s dash" stroke-width="2" d="M424 242 L546 230"/>
+<rect class="f-frame" x="548" y="22" width="220" height="404" rx="24"/>
+<rect class="f-pants" x="608" y="12" width="100" height="16" rx="5"/><rect class="f-bad" x="638" y="14" width="40" height="5" rx="2"/>
+<rect class="f-panel" x="562" y="48" width="192" height="334" rx="4"/>
+<rect class="f-pants" x="600" y="400" width="20" height="8" rx="4"/><rect class="f-pants" x="648" y="400" width="20" height="8" rx="4"/><rect class="f-pants" x="696" y="400" width="20" height="8" rx="4"/>
+<rect class="f-acc" x="562" y="48" width="192" height="32"/><text class="tb on-acc" x="574" y="69" font-size="12.5" font-weight="600">BC-24817 · ligne 3 / 5</text><text class="tm2" x="574" y="100" font-size="9.5" letter-spacing="1">PIÈCE</text><text class="tm" x="574" y="120" font-size="15">5521-090</text><text class="tb2" x="574" y="138" font-size="11.5">Qté demandée : 6</text><rect class="f-floor st" x="570" y="150" width="176" height="50" rx="6"/><text class="tm2" x="580" y="166" font-size="9.5" letter-spacing="1">PAR DÉFAUT</text><text class="tb" x="580" y="189" font-size="14" font-weight="600">B-07</text><text class="tb2" x="736" y="189" font-size="11.5" text-anchor="end">stock prévu : 6</text><text class="tm2" x="574" y="222" font-size="9.5" letter-spacing="1">AUTRE EMPLACEMENT</text><rect class="f-panel" x="570" y="230" width="176" height="30" rx="4" style="stroke:var(--acc);stroke-width:2"/><text class="tb" x="580" y="250" font-size="12.5" font-weight="600">R-12 · réserve</text><text class="tb" x="736" y="250" font-size="12" text-anchor="end">▾</text><rect class="f-panel st" x="570" y="264" width="176" height="84" rx="4"/><rect class="hl" x="572" y="266" width="172" height="26" rx="3"/><text class="tb" x="580" y="284" font-size="12.5">R-12 · réserve</text><text class="tm" x="736" y="284" font-size="12.5" text-anchor="end">14</text><text class="tb" x="580" y="312" font-size="12.5">C-04</text><text class="tm" x="736" y="312" font-size="12.5" text-anchor="end">3</text><text class="tb" x="580" y="340" font-size="12.5">B-07 (défaut)</text><text class="tm" x="736" y="340" font-size="12.5" text-anchor="end">6</text><text class="tb2" x="574" y="370" font-size="11">Quantités connues par le système</text><text class="th" x="318" y="104" font-size="18">Bac vide ? Il choisit</text><text class="th" x="318" y="128" font-size="18">un autre emplacement,</text><text class="th" x="318" y="152" font-size="18">depuis l'allée.</text></svg></figure>
+<div class="caption"><p class="kicker">Étape 3 bis · imprévu</p><h2>Stock visible, emplacements de rechange</h2><p>Pour chaque ligne, le Zebra affiche l'emplacement par défaut et la quantité que le système pense y trouver. Un menu déroulant liste les autres emplacements et leur quantité.</p>
+<div class="offscreen"><h3>Hors champ</h3><p>Si le bac est vide, l'opérateur choisit un autre emplacement sans quitter l'allée. Plus de retour au poste pour consulter le stock.</p><p>La quantité affichée est celle que le système connaît. Elle peut être fausse, c'est pourquoi l'opérateur confirme ensuite ce qu'il a réellement pris.</p></div><ul class="tags good"><li>Répond à acte 1 · P4 : rupture découverte sur place</li></ul></div></section>
+<section class="scene" data-act="2" data-n="6" aria-label="Plan 6" hidden>
+<figure class="frame" style="margin:0"><div class="slug"><b>Acte 2 · Plan 06 / 08</b><span>Int. magasin · chariot de cueillette</span></div>
+<svg viewBox="0 0 800 450" role="img" aria-label="L'opérateur dépose les pièces dans son chariot et confirme la quantité prise sur le Zebra."><line class="s" x1="20" y1="400" x2="780" y2="400"/><rect class="f-bin s" x="60" y="262" width="150" height="70" rx="4"/><path class="s" fill="none" d="M210 262 L232 236"/><line class="s" x1="74" y1="332" x2="74" y2="384"/><line class="s" x1="196" y1="332" x2="196" y2="384"/><circle class="f-pants" cx="80" cy="390" r="10"/><circle class="f-pants" cx="190" cy="390" r="10"/><rect class="f-shelf st" x="72" y="252" width="26" height="14" rx="3"/><rect class="f-shelf st" x="106" y="252" width="26" height="14" rx="3"/><rect class="f-shelf st" x="140" y="252" width="26" height="14" rx="3"/><rect class="f-shelf st" x="174" y="252" width="26" height="14" rx="3"/><path class="arm" d="M280 293 L276 350"/><circle class="f-skin" cx="276" cy="352" r="7"/><use href="#op" transform="translate(300 400)"/><path class="arm" d="M320 293 L338 278 L342 264"/><rect class="f-frame" x="336" y="236" width="16" height="28" rx="3"/><rect class="f-acc" x="339" y="241" width="10" height="12" rx="1"/><circle class="f-skin" cx="343" cy="262" r="7"/><path class="s dash" stroke-width="2" d="M354 242 L546 210"/>
+<rect class="f-frame" x="548" y="22" width="220" height="404" rx="24"/>
+<rect class="f-pants" x="608" y="12" width="100" height="16" rx="5"/><rect class="f-bad" x="638" y="14" width="40" height="5" rx="2"/>
+<rect class="f-panel" x="562" y="48" width="192" height="334" rx="4"/>
+<rect class="f-pants" x="600" y="400" width="20" height="8" rx="4"/><rect class="f-pants" x="648" y="400" width="20" height="8" rx="4"/><rect class="f-pants" x="696" y="400" width="20" height="8" rx="4"/>
+<rect class="f-acc" x="562" y="48" width="192" height="32"/><text class="tb on-acc" x="574" y="69" font-size="12.5" font-weight="600">BC-24817 · ligne 3 / 5</text><text class="tm2" x="574" y="100" font-size="9.5" letter-spacing="1">PIÈCE</text><text class="tm" x="574" y="120" font-size="15">5521-090</text><text class="tb2" x="574" y="138" font-size="11.5">prise à R-12 (réserve)</text><text class="tm2" x="574" y="166" font-size="9.5" letter-spacing="1">QUANTITÉ PRISE</text><rect class="f-floor st" x="570" y="176" width="176" height="56" rx="8"/><circle class="f-frame" cx="598" cy="204" r="18"/><text class="ts" x="598" y="211" font-size="22" text-anchor="middle">−</text><circle class="f-frame" cx="718" cy="204" r="18"/><text class="ts" x="718" y="211" font-size="22" text-anchor="middle">+</text><text class="td" x="658" y="216" font-size="32" text-anchor="middle">6</text><rect class="f-good" x="570" y="248" width="176" height="50" rx="8"/><text class="on-bad" x="658" y="279" font-size="15" font-weight="600" font-family="IBM Plex Sans, sans-serif" text-anchor="middle">Confirmer la ligne</text><text class="tm2" x="574" y="326" font-size="9.5" letter-spacing="1">PROGRESSION · 3 / 5</text><rect class="f-line" x="570" y="334" width="176" height="8" rx="4"/><rect class="f-good" x="570" y="334" width="105.6" height="8" rx="4"/><text class="th" x="40" y="70" font-size="20">Confirmé pièce en main,</text><text class="th" x="40" y="96" font-size="20">pas au poste, pas de mémoire.</text></svg></figure>
+<div class="caption"><p class="kicker">Étape 4 · confirmer</p><h2>Confirmer chaque ligne sur place</h2><p>Dès qu'un item est cueilli, l'opérateur confirme ce qui s'est réellement passé&nbsp;: l'emplacement utilisé et la quantité prise.</p>
+<div class="offscreen"><h3>Hors champ</h3><p>La confirmation se fait quelques secondes après la cueillette, pièce en main. Plus rien à retenir jusqu'à la fin du parcours.</p></div><ul class="tags good"><li>Répond à acte 1 · P6 : saisie de mémoire</li></ul></div></section>
+<section class="scene" data-act="2" data-n="7" aria-label="Plan 7" hidden>
+<figure class="frame" style="margin:0"><div class="slug"><b>Acte 2 · Plan 07 / 08</b><span>Int. magasin · fin de parcours</span></div>
+<svg viewBox="0 0 800 450" role="img" aria-label="Écran agrandi : récapitulatif des cinq lignes, toutes confirmées, et le bouton Valider le bon."><line class="s" x1="20" y1="400" x2="780" y2="400"/><rect class="f-bin s" x="60" y="262" width="150" height="70" rx="4"/><path class="s" fill="none" d="M210 262 L232 236"/><line class="s" x1="74" y1="332" x2="74" y2="384"/><line class="s" x1="196" y1="332" x2="196" y2="384"/><circle class="f-pants" cx="80" cy="390" r="10"/><circle class="f-pants" cx="190" cy="390" r="10"/><rect class="f-shelf st" x="72" y="252" width="26" height="14" rx="3"/><rect class="f-shelf st" x="106" y="252" width="26" height="14" rx="3"/><rect class="f-shelf st" x="140" y="252" width="26" height="14" rx="3"/><rect class="f-shelf st" x="174" y="252" width="26" height="14" rx="3"/><rect class="f-shelf st" x="70" y="240" width="22" height="14" rx="3"/><rect class="f-shelf st" x="98" y="240" width="22" height="14" rx="3"/><rect class="f-shelf st" x="126" y="240" width="22" height="14" rx="3"/><rect class="f-shelf st" x="154" y="240" width="22" height="14" rx="3"/><rect class="f-shelf st" x="182" y="240" width="22" height="14" rx="3"/><path class="arm" d="M280 293 L276 350"/><circle class="f-skin" cx="276" cy="352" r="7"/><use href="#op" transform="translate(300 400)"/><path class="arm" d="M320 293 L338 278 L342 264"/><rect class="f-frame" x="336" y="236" width="16" height="28" rx="3"/><rect class="f-acc" x="339" y="241" width="10" height="12" rx="1"/><circle class="f-skin" cx="343" cy="262" r="7"/><path class="s dash" stroke-width="2" d="M354 242 L546 290"/>
+<rect class="f-frame" x="548" y="22" width="220" height="404" rx="24"/>
+<rect class="f-pants" x="608" y="12" width="100" height="16" rx="5"/><rect class="f-bad" x="638" y="14" width="40" height="5" rx="2"/>
+<rect class="f-panel" x="562" y="48" width="192" height="334" rx="4"/>
+<rect class="f-pants" x="600" y="400" width="20" height="8" rx="4"/><rect class="f-pants" x="648" y="400" width="20" height="8" rx="4"/><rect class="f-pants" x="696" y="400" width="20" height="8" rx="4"/>
+<rect class="f-acc" x="562" y="48" width="192" height="32"/><text class="tb on-acc" x="574" y="69" font-size="12.5" font-weight="600">BC-24817 · récapitulatif</text><rect class="f-floor st" x="570" y="92" width="176" height="28" rx="5"/><text class="tm" x="578" y="110" font-size="10.5"><tspan font-weight="600">A-05</tspan> 9015-002</text><text class="tm" x="716" y="110" font-size="10.5" text-anchor="end">10/10</text><text class="c-good" x="736" y="111" font-size="13" font-family="IBM Plex Sans, sans-serif" text-anchor="middle">✓</text><rect class="f-floor st" x="570" y="126" width="176" height="28" rx="5"/><text class="tm" x="578" y="144" font-size="10.5"><tspan font-weight="600">B-03</tspan> 7104-220-A</text><text class="tm" x="716" y="144" font-size="10.5" text-anchor="end">4/4</text><text class="c-good" x="736" y="145" font-size="13" font-family="IBM Plex Sans, sans-serif" text-anchor="middle">✓</text><rect class="f-floor st" x="570" y="160" width="176" height="28" rx="5" style="stroke:var(--acc);stroke-width:2"/><text class="tm" x="578" y="178" font-size="10.5"><tspan font-weight="600">R-12</tspan> 5521-090</text><text class="tm" x="716" y="178" font-size="10.5" text-anchor="end">6/6</text><text class="c-good" x="736" y="179" font-size="13" font-family="IBM Plex Sans, sans-serif" text-anchor="middle">✓</text><rect class="f-floor st" x="570" y="194" width="176" height="28" rx="5"/><text class="tm" x="578" y="212" font-size="10.5"><tspan font-weight="600">F-02</tspan> 2207-410</text><text class="tm" x="716" y="212" font-size="10.5" text-anchor="end">1/1</text><text class="c-good" x="736" y="213" font-size="13" font-family="IBM Plex Sans, sans-serif" text-anchor="middle">✓</text><rect class="f-floor st" x="570" y="228" width="176" height="28" rx="5"/><text class="tm" x="578" y="246" font-size="10.5"><tspan font-weight="600">Z-11</tspan> 3380-115</text><text class="tm" x="716" y="246" font-size="10.5" text-anchor="end">2/2</text><text class="c-good" x="736" y="247" font-size="13" font-family="IBM Plex Sans, sans-serif" text-anchor="middle">✓</text><rect class="f-good" x="570" y="270" width="176" height="52" rx="8"/><text class="on-bad" x="658" y="302" font-size="16" font-weight="600" font-family="IBM Plex Sans, sans-serif" text-anchor="middle">Valider le bon</text><text class="tb2" x="574" y="352" font-size="11">Aucune saisie au poste</text><text class="tb2" x="574" y="368" font-size="11">Ligne 3 : prise en réserve</text><text class="th" x="40" y="70" font-size="20">Tout est déjà confirmé :</text><text class="th" x="40" y="96" font-size="20">un toucher pour terminer.</text></svg></figure>
+<div class="caption"><p class="kicker">Étape 5 · valider</p><h2>Valider le bon</h2><p>Quand toutes les lignes sont confirmées, l'opérateur valide le bon d'un toucher, sans repasser par le poste.</p>
+<div class="offscreen"><h3>Hors champ</h3><p>Le récapitulatif garde la trace de ce qui a changé en route, comme la ligne 3 prise en réserve plutôt qu'à son emplacement par défaut.</p></div><ul class="tags good"><li>Fin du passage obligé au poste</li></ul></div></section>
+<section class="scene" data-act="2" data-n="8" aria-label="Plan 8" hidden>
+<figure class="frame" style="margin:0"><div class="slug"><b>Acte 2 · Plan 08 / 08</b><span>Bilan</span></div>
+<svg viewBox="0 0 800 450" role="img" aria-label="Avant : environ 15 minutes par bon. Après : environ 5 minutes, grâce au trajet ordonné, au scan, au stock visible et à la confirmation sur place."><text class="tm2" x="60" y="56" font-size="12" letter-spacing="1.5">TEMPS MOYEN PAR BON DE COMMANDE</text><text class="td" x="60" y="112" font-size="24" letter-spacing="1">AVANT · PAPIER ET POSTE FIXE</text><text class="td" x="740" y="112" font-size="36" text-anchor="end">≈ 15 min</text><rect class="f-bad" x="60" y="124" width="680" height="44"/><rect class="s" fill="none" x="60" y="124" width="680" height="44"/><text class="td" x="60" y="232" font-size="24" letter-spacing="1">APRÈS · ZEBRA ET TRAJET ORDONNÉ</text><rect class="f-good" x="60" y="244" width="226.7" height="44"/><rect class="s" fill="none" x="60" y="244" width="226.7" height="44"/><line class="ln" x1="286.7" y1="266" x2="740" y2="266" stroke-dasharray="4 6"/><text class="td" x="304" y="278" font-size="34">≈ 5 min</text><text class="td c-good" x="740" y="278" font-size="36" text-anchor="end">3× plus rapide</text><line class="ln" x1="60" y1="320" x2="740" y2="320"/><text class="tb2" x="60" y="350" font-size="13">Le gain vient de l'ensemble, pas d'une seule fonction :</text><rect class="f-panel st" x="60" y="368" width="160" height="40" rx="4"/><text class="th" x="140" y="394" font-size="16" text-anchor="middle">Trajet ordonné</text><rect class="f-panel st" x="232" y="368" width="160" height="40" rx="4"/><text class="th" x="312" y="394" font-size="16" text-anchor="middle">Scan</text><rect class="f-panel st" x="404" y="368" width="160" height="40" rx="4"/><text class="th" x="484" y="394" font-size="16" text-anchor="middle">Stock visible</text><rect class="f-panel st" x="576" y="368" width="160" height="40" rx="4"/><text class="th" x="656" y="394" font-size="16" text-anchor="middle">Confirmation sur place</text></svg></figure>
+<div class="caption"><p class="kicker">Bilan</p><h2>De 15 à 5 minutes par bon</h2><p>Le module Cueillette Magasin, livré en production, a ramené la cueillette d'environ 15 à environ 5 minutes par bon.</p>
+<div class="offscreen"><h3>Chaque friction a sa réponse</h3><ol class="recap"><li><a href="#plan-8" data-go="8">P1</a><span>Ordre d'impression → trajet ordonné par l'agent</span></li><li><a href="#plan-11" data-go="11">P4</a><span>Vérification à l'œil → scan du code-barres</span></li><li><a href="#plan-12" data-go="12">P5</a><span>Rupture découverte sur place → stock et emplacements visibles</span></li><li><a href="#plan-10" data-go="10">P3</a><span>Trajet en zigzag → une visite par allée</span></li><li><a href="#plan-13" data-go="13">P6</a><span>Saisie de mémoire → confirmation ligne par ligne</span></li></ol></div></div></section>
+</main>
+
+  <nav class="controls" aria-label="Navigation entre les plans">
+    <button class="btn" type="button" id="prev">← Précédent</button>
+    <div class="dots" id="dots"></div>
+    <button class="btn primary" type="button" id="next">Suivant →</button>
+  </nav>
+  <p class="hint">Flèches ← → du clavier pour naviguer</p>
+
+  <footer>Écrans redessinés de mémoire, numéros fictifs&nbsp;; les durées de 15 et 5 minutes sont les mesures réelles du projet.</footer>
+</div>
+
+<script>
+(function(){
+  const scenes=[...document.querySelectorAll('.scene')];
+  const prev=document.getElementById('prev'), next=document.getElementById('next'), dots=document.getElementById('dots');
+  const acts=[...document.querySelectorAll('[data-goact]')];
+  let cur=0; const btns=[];
+  [1,2].forEach(act=>{
+    const g=document.createElement('div'); g.className='dgroup';
+    const l=document.createElement('b'); l.textContent='ACTE '+act; g.appendChild(l);
+    let k=0;
+    scenes.forEach((s,i)=>{ if(s.dataset.act!=String(act)) return; k++;
+      const b=document.createElement('button'); b.type='button'; b.textContent=k;
+      b.setAttribute('aria-label','Acte '+act+', plan '+k); b.addEventListener('click',()=>show(i));
+      btns[i]=b; g.appendChild(b); });
+    dots.appendChild(g);
+  });
+  function play(s){ if(!s.querySelector('.route')) return; s.classList.remove('play'); void s.offsetWidth; s.classList.add('play'); }
+  function show(n){
+    n=Math.max(0,Math.min(scenes.length-1,n)); cur=n;
+    scenes.forEach((s,k)=>{s.hidden=k!==n; if(k!==n) s.classList.remove('play');});
+    btns.forEach((b,k)=>{ if(k===n) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current'); });
+    const act=scenes[n].dataset.act;
+    acts.forEach(a=>a.setAttribute('aria-selected',a.dataset.goact===act?'true':'false'));
+    prev.disabled=n===0;
+    next.textContent = n===scenes.length-1 ? 'Recommencer ↺' : (scenes[n+1].dataset.act!==act ? 'Acte 2 →' : 'Suivant →');
+    play(scenes[n]);
+    try{ history.replaceState(null,'','#plan-'+(n+1)); }catch(e){}
+  }
+  prev.addEventListener('click',()=>show(cur-1));
+  next.addEventListener('click',()=>show(cur===scenes.length-1?0:cur+1));
+  acts.forEach(a=>a.addEventListener('click',()=>show(scenes.findIndex(s=>s.dataset.act===a.dataset.goact))));
+  document.querySelectorAll('[data-replay]').forEach(b=>b.addEventListener('click',()=>play(scenes[cur])));
+  document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show(+a.dataset.go-1);}));
+  document.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey) return;
+    if(e.key==='ArrowRight') show(cur+1); else if(e.key==='ArrowLeft') show(cur-1);
+  });
+  function fromHash(){ const m=/^#plan-(\d+)$/.exec(location.hash); return m?(+m[1]-1):0; }
+  window.addEventListener('hashchange',()=>{ const n=fromHash(); if(n!==cur) show(n); });
+  show(fromHash());
+})();
+</script>
