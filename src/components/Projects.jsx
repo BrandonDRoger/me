@@ -8,8 +8,14 @@ import xeno4 from '../assets/xenomorph/xenomorph-4.jpg'
 import xeno5 from '../assets/xenomorph/xenomorph-5.jpg'
 import xeno6 from '../assets/xenomorph/xenomorph-6.jpg'
 import Astro from './Astro'
+import MissionPlan, { PlanPreview } from './MissionPlan'
 
 const xenoPhotos = [xeno1, xeno2, xeno3, xeno4, xeno5, xeno6]
+
+const storyboards = {
+  cueillette: { num: '02', src: `${import.meta.env.BASE_URL}storyboards/cueillette.html` },
+  ncm: { num: '03', src: `${import.meta.env.BASE_URL}storyboards/analyse-ncm.html` },
+}
 
 function tilt(e) {
   const card = e.currentTarget
@@ -27,6 +33,7 @@ function Projects() {
   const { t } = useLanguage()
   const ref = useReveal()
   const [photo, setPhoto] = useState(0)
+  const [plan, setPlan] = useState(null)
   const p = t.projects
 
   return (
@@ -77,6 +84,13 @@ function Projects() {
             <span className="badge">{p.production}</span>
           </div>
           <p>{p.magasin.desc}</p>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => setPlan({ ...storyboards.cueillette, title: p.magasin.name })}
+          >
+            ▶ {t.plan.open}
+          </button>
           <ul className="tags">
             {['C#', 'ASP.NET Web API', 'SQL Server', 'JavaScript', 'Razor'].map((tag) => (
               <li key={tag}>{tag}</li>
@@ -92,7 +106,35 @@ function Projects() {
 
       <article className="mission" data-num="03">
         <div className="mission-info">
-          <p className="mission-label">{p.mission} 03 — Cégep Limoilou</p>
+          <p className="mission-label">{p.mission} 03 — Evident Scientific</p>
+          <h3>{p.ncm.name}</h3>
+          <div className="mission-badges">
+            <span className="badge">{p.production}</span>
+          </div>
+          <p>{p.ncm.desc}</p>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => setPlan({ ...storyboards.ncm, title: p.ncm.name })}
+          >
+            ▶ {t.plan.open}
+          </button>
+          <ul className="tags">
+            {['C#', 'Semantic Kernel', 'Azure OpenAI · GPT-4o', 'SQL Server', 'JavaScript'].map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
+        </div>
+        <PlanPreview
+          src={storyboards.ncm.src}
+          label={t.plan.open}
+          onOpen={() => setPlan({ ...storyboards.ncm, title: p.ncm.name })}
+        />
+      </article>
+
+      <article className="mission reverse" data-num="04">
+        <div className="mission-info">
+          <p className="mission-label">{p.mission} 04 — Cégep Limoilou</p>
           <h3>{p.xeno.name}</h3>
           <p>{p.xeno.desc}</p>
           <ul className="tags">
@@ -136,6 +178,8 @@ function Projects() {
           </div>
         </div>
       </article>
+
+      {plan && <MissionPlan plan={plan} onClose={() => setPlan(null)} />}
     </section>
   )
 }

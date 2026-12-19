@@ -88,6 +88,16 @@ export const translations = {
         desc: "Créature quadrupède robotisée imprimée en 3D : 12 servomoteurs pilotés par ESP32, réveil par détection de mouvement, cris et posture d'attaque selon la distance, et contrôle manuel via une interface web embarquée accessible en Wi-Fi.",
         photoAlt: 'Photo du xénomorphe robotisé',
       },
+      ncm: {
+        name: 'Analyse IA des NCM',
+        desc: "Dans Everest, l'application interne d'Evident, un agent Semantic Kernel lit tout l'historique des non-conformités d'une pièce et en tire une synthèse claire pour l'opérateur : problème récurrent, causes probables, mesures recommandées. Réponse en 10 secondes maximum.",
+      },
+    },
+    plan: {
+      open: 'Voir le plan de mission',
+      incoming: 'Transmission reçue',
+      close: 'Retour en orbite',
+      hint: 'Flèches ← → pour naviguer',
     },
     skills: {
       title: 'Compétences',
@@ -220,6 +230,16 @@ export const translations = {
         desc: '3D-printed robotic quadruped creature: 12 servos driven by an ESP32, motion-triggered wake-up, screams and attack stance based on distance, and manual control through an embedded Wi-Fi web interface.',
         photoAlt: 'Photo of the robotic xenomorph',
       },
+      ncm: {
+        name: 'AI Non-Conformance Analysis',
+        desc: "In Everest, Evident's internal web app, a Semantic Kernel agent reads a part's full non-conformance history and turns it into a clear summary for the operator: recurring problem, probable causes, recommended actions. Answers in under 10 seconds.",
+      },
+    },
+    plan: {
+      open: 'View the mission plan',
+      incoming: 'Incoming transmission',
+      close: 'Back to orbit',
+      hint: 'In French · ← → to navigate',
     },
     skills: {
       title: 'Skills',
