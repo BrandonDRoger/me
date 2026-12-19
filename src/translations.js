@@ -111,6 +111,8 @@ export const translations = {
       networkExtras: ['TCP/IP · Modèle OSI', 'DNS / DHCP', 'Sous-réseaux IPv4 / IPv6', 'VLAN · VPN · Pare-feu'],
       aiExtras: ['ChatGPT · Agents API', 'Prompt engineering', 'Config. LLM & streaming'],
       toolsExtras: ['Agile Scrum', 'CI/CD GitLab', 'REST APIs'],
+      certs: 'Certifications',
+      googleCert: 'Certificat professionnel Google AI',
     },
     cosmos: {
       sun: { name: 'Soleil', fact: 'contient 99,8 % de la masse du système solaire' },
@@ -253,6 +255,8 @@ export const translations = {
       networkExtras: ['TCP/IP · OSI model', 'DNS / DHCP', 'IPv4 / IPv6 subnetting', 'VLAN · VPN · Firewall'],
       aiExtras: ['ChatGPT · API agents', 'Prompt engineering', 'LLM config & streaming'],
       toolsExtras: ['Agile Scrum', 'GitLab CI/CD', 'REST APIs'],
+      certs: 'Certifications',
+      googleCert: 'Google AI Professional Certificate',
     },
     cosmos: {
       sun: { name: 'Sun', fact: 'holds 99.8% of the solar system’s mass' },

@@ -21,6 +21,8 @@ import gitlab from '../assets/logos/gitlab.svg'
 import github from '../assets/logos/github.svg'
 import cisco from '../assets/logos/cisco.svg'
 import claude from '../assets/logos/claude.svg'
+import google from '../assets/logos/google.svg'
+import microsoft from '../assets/logos/microsoft.svg'
 import Astro from './Astro'
 
 function Skills() {
@@ -83,6 +85,11 @@ function Skills() {
     },
   ]
 
+  const certifications = [
+    { name: s.googleCert, issuer: 'Google', logo: google },
+    { name: 'Microsoft Certified: DevOps Engineer Expert', issuer: 'Microsoft', logo: microsoft },
+  ]
+
   return (
     <section id="skills" className="section reveal" ref={ref}>
       <Astro id="moon" />
@@ -111,6 +118,22 @@ function Skills() {
             )}
           </div>
         ))}
+        <div className="skill-card certs">
+          <h3>{s.certs}</h3>
+          <ul className="cert-list">
+            {certifications.map((cert) => (
+              <li key={cert.issuer}>
+                <span className="cert-patch">
+                  <img src={cert.logo} alt="" />
+                </span>
+                <div>
+                  <strong>{cert.name}</strong>
+                  <span className="cert-issuer">{cert.issuer}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   )
