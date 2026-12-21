@@ -23,6 +23,16 @@ import cisco from '../assets/logos/cisco.svg'
 import claude from '../assets/logos/claude.svg'
 import google from '../assets/logos/google.svg'
 import microsoft from '../assets/logos/microsoft.svg'
+import typescript from '../assets/logos/typescript.svg'
+import dart from '../assets/logos/dart.svg'
+import hibernate from '../assets/logos/hibernate.svg'
+import vite from '../assets/logos/vite.svg'
+import ubuntu from '../assets/logos/ubuntu.svg'
+import nginx from '../assets/logos/nginx.svg'
+import githubactions from '../assets/logos/githubactions.svg'
+import firebase from '../assets/logos/firebase.svg'
+import junit from '../assets/logos/junit.svg'
+import vitest from '../assets/logos/vitest.svg'
 import Astro from './Astro'
 
 function Skills() {
@@ -38,6 +48,8 @@ function Skills() {
         { name: 'C#', logo: csharp },
         { name: 'Kotlin', logo: kotlin },
         { name: 'JavaScript', logo: javascript },
+        { name: 'TypeScript', logo: typescript },
+        { name: 'Dart', logo: dart },
         { name: 'HTML5', logo: html5 },
         { name: 'CSS', logo: css3 },
         { name: 'C', logo: c },
@@ -50,20 +62,26 @@ function Skills() {
         { name: 'ASP.NET', logo: dotnet },
         { name: 'React', logo: react },
         { name: 'Flutter', logo: flutter },
+        { name: 'Hibernate', logo: hibernate },
+        { name: 'Vite', logo: vite },
       ],
+      extras: s.frameworksExtras,
     },
     {
       title: s.databases,
       items: [
+        { name: 'PostgreSQL', logo: postgresql },
         { name: 'SQL Server', logo: sqlserver },
         { name: 'MySQL', logo: mysql },
-        { name: 'PostgreSQL', logo: postgresql },
       ],
+      extras: s.databasesExtras,
     },
     {
       title: s.network,
       items: [
         { name: 'Linux', logo: linux },
+        { name: 'Ubuntu', logo: ubuntu },
+        { name: 'Nginx', logo: nginx },
         { name: 'Windows Server', logo: windows },
         { name: 'Cisco', logo: cisco },
       ],
@@ -80,8 +98,18 @@ function Skills() {
         { name: 'Git', logo: git },
         { name: 'GitHub', logo: github },
         { name: 'GitLab', logo: gitlab },
+        { name: 'GitHub Actions', logo: githubactions },
+        { name: 'Firebase', logo: firebase },
+        { name: 'JUnit', logo: junit },
+        { name: 'Vitest', logo: vitest },
       ],
       extras: s.toolsExtras,
+    },
+    {
+      title: s.security,
+      items: [],
+      extras: s.securityExtras,
+      wide: true,
     },
   ]
 
@@ -99,16 +127,18 @@ function Skills() {
       <h2 data-ghost={s.ghost}>{s.title}</h2>
       <div className="skills-grid">
         {categories.map((cat) => (
-          <div className="skill-card" key={cat.title}>
+          <div className={cat.wide ? 'skill-card wide' : 'skill-card'} key={cat.title}>
             <h3>{cat.title}</h3>
-            <ul className="logo-grid">
-              {cat.items.map((item) => (
-                <li key={item.name}>
-                  <img src={item.logo} alt="" />
-                  <span>{item.name}</span>
-                </li>
-              ))}
-            </ul>
+            {cat.items.length > 0 && (
+              <ul className="logo-grid">
+                {cat.items.map((item) => (
+                  <li key={item.name}>
+                    <img src={item.logo} alt="" />
+                    <span>{item.name}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
             {cat.extras && (
               <ul className="tags">
                 {cat.extras.map((extra) => (
