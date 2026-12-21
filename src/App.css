@@ -184,6 +184,8 @@ main {
   align-items: center;
   text-align: center;
   padding-bottom: 60px;
+  /* coupe le disque de l'horizon sous le héro, sans gêner les planètes qui débordent sur les côtés */
+  clip-path: inset(-100vh -100vw 0 -100vw);
 }
 
 .hero-content {
@@ -288,23 +290,24 @@ main {
   animation-duration: 14s;
 }
 
+/* ces trois-là sont accrochés à une mission : centrés dans l'espace de 110px qui la suit */
 .astro-mars {
-  top: 31%;
-  left: -90px;
+  bottom: calc(-55px - min(90px, 9vw));
+  right: -150px;
   width: min(180px, 18vw);
   animation-duration: 15s;
 }
 
 .astro-venus {
-  top: 58%;
-  right: -70px;
+  bottom: calc(-55px - min(80px, 8vw));
+  left: -130px;
   width: min(160px, 16vw);
   animation-duration: 12s;
 }
 
 .astro-supernova {
-  bottom: 3%;
-  left: -100px;
+  bottom: calc(-55px - min(125px, 12.5vw));
+  left: -190px;
   width: min(250px, 25vw);
   opacity: 0.8;
   animation-duration: 18s;
@@ -319,14 +322,14 @@ main {
 
 .astro-uranus {
   bottom: 22%;
-  right: -50px;
+  right: -110px;
   width: min(140px, 15vw);
   animation-duration: 16s;
 }
 
 .astro-quasar {
   top: 48%;
-  left: -90px;
+  left: -160px;
   width: min(200px, 20vw);
   opacity: 0.7;
   animation-duration: 17s;
@@ -501,6 +504,7 @@ main {
 }
 
 .section h2 {
+  width: fit-content;
   position: relative;
   font-size: clamp(1.9rem, 3.5vw, 2.4rem);
   margin: 0 0 44px;
@@ -705,6 +709,11 @@ main {
   position: relative;
   height: 640px;
   margin-top: 50px;
+  pointer-events: none;
+}
+
+.c-node {
+  pointer-events: auto;
 }
 
 .constellation svg {
@@ -713,6 +722,7 @@ main {
   width: 100%;
   height: 100%;
   overflow: visible;
+  pointer-events: none;
 }
 
 .constellation polyline,
@@ -995,6 +1005,12 @@ main {
   order: 2;
 }
 
+.mission-info,
+.mission-visual {
+  position: relative;
+  z-index: 1;
+}
+
 .mission-wide {
   grid-template-columns: 0.65fr 1.35fr;
 }
@@ -1245,6 +1261,292 @@ main {
   height: 60px;
   object-fit: cover;
   border-radius: 6px;
+}
+
+/* ---------- orion ---------- */
+
+.mission-info .orion-lead {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.orion-parts {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 18px 0;
+  padding: 0;
+}
+
+.orion-parts li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(169, 184, 255, 0.3);
+  background: rgba(28, 36, 82, 0.3);
+}
+
+.orion-parts strong {
+  font-size: 0.88rem;
+}
+
+.orion-parts span {
+  font-size: 0.75rem;
+  color: var(--cyan);
+}
+
+.mission-info .orion-role {
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+}
+
+.orion-points {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin: 0 0 22px;
+  padding: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.orion-points li {
+  padding-left: 14px;
+  border-left: 2px solid rgba(94, 230, 255, 0.45);
+}
+
+.orion-points strong {
+  color: var(--text);
+  margin-right: 4px;
+}
+
+.demo-access {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(94, 230, 255, 0.35);
+  background: rgba(10, 10, 20, 0.6);
+}
+
+.demo-title {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.demo-access ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+.demo-access li strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+
+.demo-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.demo-field span {
+  width: 92px;
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.demo-field code {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  color: var(--text);
+}
+
+.demo-copy {
+  flex-shrink: 0;
+  padding: 2px 9px;
+  font-family: inherit;
+  font-size: 0.72rem;
+  color: var(--cyan);
+  background: transparent;
+  border: 1px solid rgba(94, 230, 255, 0.35);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.demo-copy:hover {
+  background: rgba(94, 230, 255, 0.12);
+}
+
+@media (max-width: 1100px) {
+  .demo-access ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+.orion-status {
+  margin-top: 20px;
+  padding: 12px 14px;
+  border: 1px dashed rgba(169, 184, 255, 0.35);
+  border-radius: 10px;
+}
+
+.orion-status span {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.mission-info .orion-status p {
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 560px) {
+  .orion-parts {
+    grid-template-columns: 1fr;
+  }
+}
+
+.orion-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 26px;
+  background: radial-gradient(ellipse at 40% 25%, rgba(28, 36, 82, 0.55), var(--card) 70%);
+  border: 1px solid rgba(169, 184, 255, 0.35);
+  box-shadow: 0 0 40px rgba(169, 184, 255, 0.1);
+}
+
+.orion-sky {
+  height: 260px;
+  overflow: visible;
+}
+
+.orion-sky line {
+  stroke: #a9b8ff;
+  stroke-opacity: 0.7;
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.reveal.visible .orion-sky line {
+  animation: orionLine 0.6s forwards;
+  animation-delay: calc(0.6s + var(--i) * 0.25s);
+}
+
+@keyframes orionLine {
+  to { stroke-dashoffset: 0; }
+}
+
+.orion-sky circle {
+  filter: drop-shadow(0 0 1.5px currentColor);
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+}
+
+.reveal.visible .orion-sky circle {
+  animation:
+    pop 0.6s both calc(0.3s + var(--i) * 0.2s),
+    orionTwinkle 3s ease-in-out infinite calc(2s + var(--i) * 0.35s);
+}
+
+@keyframes orionTwinkle {
+  50% { opacity: 0.55; }
+}
+
+.orion-total {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.orion-caption {
+  margin: 4px 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.orion-telemetry ul {
+  list-style: none;
+  display: grid;
+  gap: 14px;
+  margin: 14px 0 0;
+  padding: 0;
+}
+
+.orion-count b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.orion-repo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.orion-repo strong {
+  font-size: 0.95rem;
+}
+
+.orion-repo span,
+.orion-count {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.orion-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(169, 184, 255, 0.12);
+  overflow: hidden;
+}
+
+.orion-bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--violet), var(--cyan));
+  transition: width 1.4s ease 0.8s;
+}
+
+.reveal.visible .orion-bar span {
+  width: var(--w);
+}
+
+.orion-count {
+  display: block;
+  margin-top: 5px;
 }
 
 /* ---------- plans de mission (storyboards) ---------- */
@@ -1560,8 +1862,13 @@ main {
   margin-top: 20px;
 }
 
-.skill-card.certs {
+.skill-card.certs,
+.skill-card.wide {
   grid-column: 1 / -1;
+}
+
+.skill-card.wide .tags {
+  margin-top: 0;
 }
 
 .cert-list {
@@ -1638,6 +1945,7 @@ main {
   text-align: center;
 }
 
+.contact h2,
 .contact h2::after {
   margin-left: auto;
   margin-right: auto;

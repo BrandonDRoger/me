@@ -9,6 +9,8 @@ import xeno5 from '../assets/xenomorph/xenomorph-5.jpg'
 import xeno6 from '../assets/xenomorph/xenomorph-6.jpg'
 import Astro from './Astro'
 import MissionPlan, { PlanPreview } from './MissionPlan'
+import OrionPanel from './OrionPanel'
+import DemoAccess from './DemoAccess'
 
 const xenoPhotos = [xeno1, xeno2, xeno3, xeno4, xeno5, xeno6]
 
@@ -40,12 +42,10 @@ function Projects() {
   return (
     <section id="projects" className="section reveal" ref={ref}>
       <Astro id="jupiter" />
-      <Astro id="mars" />
-      <Astro id="venus" />
-      <Astro id="supernova" />
       <h2 data-ghost={p.ghost}>{p.title}</h2>
 
       <article className="mission mission-wide" data-num="01">
+        <Astro id="mars" />
         <div className="mission-info">
           <p className="mission-label">{p.mission} 01 — Freelance</p>
           <h3>{p.primavera.name}</h3>
@@ -78,8 +78,52 @@ function Projects() {
       </article>
 
       <article className="mission reverse" data-num="02">
+        <Astro id="venus" />
         <div className="mission-info">
-          <p className="mission-label">{p.mission} 02 — Evident Scientific</p>
+          <p className="mission-label">{p.mission} 02 — DYA-tech · {p.orion.context}</p>
+          <h3>Orion</h3>
+          <div className="mission-badges">
+            <span className="badge">{p.orion.status}</span>
+            <span className="badge">{p.orion.period}</span>
+          </div>
+          <p className="orion-lead">{p.orion.lead}</p>
+          <ul className="orion-parts">
+            {p.orion.parts.map((part) => (
+              <li key={part.name}>
+                <strong>{part.name}</strong>
+                <span>{part.stack}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="orion-role">{p.orion.role}</p>
+          <ul className="orion-points">
+            {p.orion.points.map((point) => (
+              <li key={point.title}>
+                <strong>{point.title}</strong> {point.text}
+              </li>
+            ))}
+          </ul>
+          <a className="btn" href="https://148-113-253-26.sslip.io/" target="_blank" rel="noreferrer">
+            {p.orion.visit} ↗
+          </a>
+          <DemoAccess />
+          <div className="orion-status">
+            <span>{p.orion.statusTitle}</span>
+            <p>{p.orion.beta}</p>
+            <p>{p.orion.ai}</p>
+          </div>
+          <ul className="tags">
+            {['Java 25', 'Spring Boot 4', 'PostgreSQL 18', 'Flutter', 'React', 'TypeScript', 'Firebase', 'GitHub Actions', 'Nginx'].map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
+        </div>
+        <OrionPanel />
+      </article>
+
+      <article className="mission" data-num="03">
+        <div className="mission-info">
+          <p className="mission-label">{p.mission} 03 — Evident Scientific</p>
           <h3>{p.magasin.name}</h3>
           <div className="mission-badges">
             <span className="badge">{p.production}</span>
@@ -88,7 +132,7 @@ function Projects() {
           <button
             type="button"
             className="btn"
-            onClick={() => setPlan({ num: '02', src: storyboard('cueillette', lang), title: p.magasin.name })}
+            onClick={() => setPlan({ num: '03', src: storyboard('cueillette', lang), title: p.magasin.name })}
           >
             ▶ {t.plan.open}
           </button>
@@ -105,9 +149,10 @@ function Projects() {
         </div>
       </article>
 
-      <article className="mission" data-num="03">
+      <article className="mission reverse" data-num="04">
+        <Astro id="supernova" />
         <div className="mission-info">
-          <p className="mission-label">{p.mission} 03 — Evident Scientific</p>
+          <p className="mission-label">{p.mission} 04 — Evident Scientific</p>
           <h3>{p.ncm.name}</h3>
           <div className="mission-badges">
             <span className="badge">{p.production}</span>
@@ -116,7 +161,7 @@ function Projects() {
           <button
             type="button"
             className="btn"
-            onClick={() => setPlan({ num: '03', src: ncmSrc, title: p.ncm.name })}
+            onClick={() => setPlan({ num: '04', src: ncmSrc, title: p.ncm.name })}
           >
             ▶ {t.plan.open}
           </button>
@@ -130,13 +175,13 @@ function Projects() {
           key={ncmSrc}
           src={ncmSrc}
           label={t.plan.open}
-          onOpen={() => setPlan({ num: '03', src: ncmSrc, title: p.ncm.name })}
+          onOpen={() => setPlan({ num: '04', src: ncmSrc, title: p.ncm.name })}
         />
       </article>
 
-      <article className="mission reverse" data-num="04">
+      <article className="mission" data-num="05">
         <div className="mission-info">
-          <p className="mission-label">{p.mission} 04 — Cégep Limoilou</p>
+          <p className="mission-label">{p.mission} 05 — Cégep Limoilou</p>
           <h3>{p.xeno.name}</h3>
           <p>{p.xeno.desc}</p>
           <ul className="tags">

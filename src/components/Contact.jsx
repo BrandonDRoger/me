@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useLanguage } from '../LanguageContext'
 import useReveal from '../useReveal'
 import Astro from './Astro'
+import copyText from '../copyText'
 
 const user = 'brandonfotio'
 const domain = 'gmail.com'
@@ -12,7 +13,7 @@ function Contact() {
   const [copied, setCopied] = useState(false)
 
   function copyEmail() {
-    navigator.clipboard.writeText(`${user}@${domain}`).then(() => {
+    copyText(`${user}@${domain}`).then(() => {
       setCopied(true)
       setTimeout(() => setCopied(false), 2000)
     })
